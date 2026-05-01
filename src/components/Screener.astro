@@ -1,0 +1,299 @@
+---
+import { targets, subSectorMeta, regionMeta } from '../data/targets';
+
+const targetsJson = JSON.stringify(targets);
+---
+
+<section id="screener" class="py-20 md:py-24">
+  <div class="container-x">
+    <div class="max-w-3xl reveal">
+      <div class="label mb-4">03 · Live Screener</div>
+      <h2 class="h-display text-3xl leading-tight md:text-5xl">
+        The pipeline,
+        <span class="gradient-text">running right now.</span>
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-text/70">
+        Filter, sort, and rank a working snapshot of U.S. cybersecurity firms scored against the
+        Cyber Profound thesis. Every row is a real, U.S.-headquartered company, classified from
+        public sources. Click any row for the one-line rationale.
+      </p>
+    </div>
+
+    <!-- Filters -->
+    <div class="mt-10 card p-5 reveal" style="transition-delay: 100ms;" data-screener>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+        <div>
+          <label class="label mb-2 block">Sub-sector</label>
+          <select data-filter="subSector" class="w-full rounded-lg border border-border bg-surface2/60 px-3 py-2 text-sm text-text focus:border-accent/60 focus:outline-none">
+            <option value="">All three</option>
+            <option value="cloud">Cloud Security</option>
+            <option value="mssp">Managed Security</option>
+            <option value="iam">Identity &amp; Access</option>
+          </select>
+        </div>
+        <div>
+          <label class="label mb-2 block">Region</label>
+          <select data-filter="region" class="w-full rounded-lg border border-border bg-surface2/60 px-3 py-2 text-sm text-text focus:border-accent/60 focus:outline-none">
+            <option value="">All U.S.</option>
+            <option value="West">West</option>
+            <option value="Midwest">Midwest (gap)</option>
+            <option value="South">South</option>
+            <option value="Northeast">Northeast</option>
+          </select>
+        </div>
+        <div>
+          <label class="label mb-2 block">Ownership</label>
+          <select data-filter="ownership" class="w-full rounded-lg border border-border bg-surface2/60 px-3 py-2 text-sm text-text focus:border-accent/60 focus:outline-none">
+            <option value="">Any</option>
+            <option value="founder-led">Founder-led</option>
+            <option value="bootstrapped">Bootstrapped</option>
+            <option value="vc-backed">VC-backed</option>
+            <option value="pe-backed">PE-backed</option>
+          </select>
+        </div>
+        <div>
+          <label class="label mb-2 block">Min fit score</label>
+          <div class="flex items-center gap-3">
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              step="5"
+              data-filter="minFit"
+              class="flex-1 accent-accent"
+            />
+            <span data-filter-display="minFit" class="font-mono text-sm text-accent w-8 text-right">0</span>
+          </div>
+        </div>
+        <div>
+          <label class="label mb-2 block">Sort by</label>
+          <select data-sort class="w-full rounded-lg border border-border bg-surface2/60 px-3 py-2 text-sm text-text focus:border-accent/60 focus:outline-none">
+            <option value="fitScore">Fit Score</option>
+            <option value="gapScore">Geographic Gap</option>
+            <option value="growthSignal">Growth Signal</option>
+            <option value="founded">Founded (newest)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between border-t border-border pt-4">
+        <div class="text-sm text-text/60">
+          Showing <span data-count class="font-mono text-text">24</span> of <span class="font-mono">24</span>
+        </div>
+        <button
+          data-reset
+          class="text-xs text-text/50 transition hover:text-accent"
+        >
+          Reset filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Results table -->
+    <div class="mt-6 card overflow-hidden reveal" style="transition-delay: 180ms;">
+      <div class="thin-scroll max-h-[640px] overflow-y-auto">
+        <table class="w-full text-sm">
+          <thead class="sticky top-0 z-10 bg-surface/95 backdrop-blur">
+            <tr class="border-b border-border">
+              <th class="w-12 px-4 py-3 text-left label">#</th>
+              <th class="px-4 py-3 text-left label">Target</th>
+              <th class="hidden px-4 py-3 text-left label md:table-cell">Sub-sector</th>
+              <th class="hidden px-4 py-3 text-left label lg:table-cell">HQ</th>
+              <th class="hidden px-4 py-3 text-left label lg:table-cell">Size</th>
+              <th class="px-4 py-3 text-right label">Fit</th>
+              <th class="hidden px-4 py-3 text-right label md:table-cell">Gap</th>
+            </tr>
+          </thead>
+          <tbody data-rows></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="mt-4 text-xs text-text/50">
+      <span class="font-mono text-text/70">Demo snapshot.</span> Employee bands, ownership signals,
+      and growth proxies derived from public LinkedIn / Crunchbase / press data. Production refresh
+      cycle: nightly ETL, 5,000+ U.S. firms, with a Slack/email alert on new tuck-in-grade entries
+      and ownership-change events.
+    </p>
+
+    <div class="mt-12 hairline"></div>
+  </div>
+</section>
+
+<script type="application/json" id="targets-data" set:html={targetsJson}></script>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector('[data-screener]');
+    if (!root) return;
+
+    const dataEl = document.getElementById('targets-data');
+    if (!dataEl) return;
+    const targets = JSON.parse(dataEl.textContent || '[]');
+
+    const tbody = document.querySelector('[data-rows]');
+    const countEl = document.querySelector('[data-count]');
+    const minFitEl = root.querySelector('[data-filter="minFit"]');
+    const minFitDisplay = root.querySelector('[data-filter-display="minFit"]');
+    const sortEl = document.querySelector('[data-sort]');
+    const resetBtn = document.querySelector('[data-reset]');
+
+    const subSectorColor = {
+      cloud: 'text-accent border-accent/40 bg-accent/10',
+      mssp: 'text-accent2 border-accent2/40 bg-accent2/10',
+      iam: 'text-gold border-gold/40 bg-gold/10',
+    };
+    const subSectorLabel = {
+      cloud: 'Cloud',
+      mssp: 'MSSP',
+      iam: 'IAM',
+    };
+
+    const ownershipBadge = {
+      'founder-led': 'Founder-led',
+      'bootstrapped': 'Bootstrapped',
+      'vc-backed': 'VC',
+      'pe-backed': 'PE',
+    };
+
+    const state = {
+      subSector: '',
+      region: '',
+      ownership: '',
+      minFit: 0,
+      sort: 'fitScore',
+    };
+
+    function fitTone(score) {
+      if (score >= 85) return 'text-accent';
+      if (score >= 75) return 'text-text';
+      if (score >= 65) return 'text-text/70';
+      return 'text-muted';
+    }
+
+    function row(t, rank, expanded) {
+      const subColor = subSectorColor[t.subSector] || '';
+      const tone = fitTone(t.fitScore);
+      const tags = (t.thesisFit || []).map(
+        (tag) =>
+          `<span class="pill border-border/80 bg-surface2/70 text-text/70">${tag}</span>`,
+      ).join('');
+
+      const detail = expanded
+        ? `<tr class="border-b border-border/60 bg-surface2/30">
+            <td colspan="7" class="px-4 py-5">
+              <div class="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+                <div>
+                  <div class="label mb-2">Public-source signal</div>
+                  <p class="text-sm leading-relaxed text-text/85">${t.signal}</p>
+                  <div class="mt-4 flex flex-wrap gap-2">${tags}</div>
+                </div>
+                <div class="grid grid-cols-3 gap-3 self-start">
+                  <div class="rounded-lg border border-border bg-bg/40 p-3 text-center">
+                    <div class="font-display text-xl text-accent">${t.fitScore}</div>
+                    <div class="label mt-1">Fit</div>
+                  </div>
+                  <div class="rounded-lg border border-border bg-bg/40 p-3 text-center">
+                    <div class="font-display text-xl text-accent2">${t.gapScore}</div>
+                    <div class="label mt-1">Gap</div>
+                  </div>
+                  <div class="rounded-lg border border-border bg-bg/40 p-3 text-center">
+                    <div class="font-display text-xl text-gold">${t.growthSignal}</div>
+                    <div class="label mt-1">Growth</div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>`
+        : '';
+
+      return `
+        <tr data-row-id="${t.id}" class="cursor-pointer border-b border-border/60 transition hover:bg-surface2/40">
+          <td class="px-4 py-3 font-mono text-xs text-muted">${String(rank).padStart(2, '0')}</td>
+          <td class="px-4 py-3">
+            <div class="font-display font-medium text-text">${t.name}</div>
+            <div class="text-xs text-text/50 md:hidden">${t.subSectorLabel} · ${t.hq}</div>
+          </td>
+          <td class="hidden px-4 py-3 md:table-cell">
+            <span class="pill ${subColor}">${subSectorLabel[t.subSector]}</span>
+            <span class="ml-2 text-xs text-text/60">${t.subSectorLabel}</span>
+          </td>
+          <td class="hidden px-4 py-3 text-text/80 lg:table-cell">${t.hq}</td>
+          <td class="hidden px-4 py-3 lg:table-cell">
+            <div class="text-text/80">${t.employeeBand}</div>
+            <div class="text-xs text-text/50">${ownershipBadge[t.ownership]}</div>
+          </td>
+          <td class="px-4 py-3 text-right">
+            <span class="font-display text-base font-semibold ${tone}">${t.fitScore}</span>
+          </td>
+          <td class="hidden px-4 py-3 text-right md:table-cell">
+            <span class="font-mono text-sm text-text/70">${t.gapScore}</span>
+          </td>
+        </tr>
+        ${detail}
+      `;
+    }
+
+    let expandedId = null;
+
+    function render() {
+      let filtered = targets.filter((t) => {
+        if (state.subSector && t.subSector !== state.subSector) return false;
+        if (state.region && t.region !== state.region) return false;
+        if (state.ownership && t.ownership !== state.ownership) return false;
+        if (t.fitScore < state.minFit) return false;
+        return true;
+      });
+
+      const dir = state.sort === 'founded' ? 1 : -1;
+      filtered.sort((a, b) => (a[state.sort] - b[state.sort]) * dir * -1);
+
+      countEl.textContent = filtered.length;
+      tbody.innerHTML = filtered.map((t, i) => row(t, i + 1, t.id === expandedId)).join('') ||
+        '<tr><td colspan="7" class="px-4 py-12 text-center text-text/50">No targets match those filters.</td></tr>';
+
+      tbody.querySelectorAll('[data-row-id]').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const id = tr.getAttribute('data-row-id');
+          expandedId = expandedId === id ? null : id;
+          render();
+        });
+      });
+    }
+
+    root.querySelectorAll('[data-filter]').forEach((el) => {
+      el.addEventListener('input', () => {
+        const key = el.getAttribute('data-filter');
+        if (key === 'minFit') {
+          state.minFit = Number(el.value);
+          if (minFitDisplay) minFitDisplay.textContent = state.minFit;
+        } else {
+          state[key] = el.value;
+        }
+        render();
+      });
+    });
+
+    sortEl.addEventListener('change', () => {
+      state.sort = sortEl.value;
+      render();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      state.subSector = '';
+      state.region = '';
+      state.ownership = '';
+      state.minFit = 0;
+      state.sort = 'fitScore';
+      root.querySelectorAll('select[data-filter]').forEach((s) => (s.value = ''));
+      if (minFitEl) minFitEl.value = 0;
+      if (minFitDisplay) minFitDisplay.textContent = '0';
+      sortEl.value = 'fitScore';
+      expandedId = null;
+      render();
+    });
+
+    render();
+  })();
+</script>

@@ -1,0 +1,86 @@
+---
+import intel from '../data/intel.json';
+const { tombstones } = intel;
+// Newest first
+const sorted = [...tombstones].sort((a, b) => {
+  if (b.year !== a.year) return b.year - a.year;
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months.indexOf(b.month) - months.indexOf(a.month);
+});
+---
+
+<section id="comps" class="py-20 md:py-24">
+  <div class="container-x">
+    <div class="max-w-3xl reveal">
+      <div class="label mb-4">05 · Comp benchmarks</div>
+      <h2 class="h-display text-3xl leading-tight md:text-5xl">
+        Verified cyber M&amp;A —
+        <br class="hidden md:block" />
+        <span class="gradient-text">advisor-attributed, public-source.</span>
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-text/70">
+        Eight cyber transactions where the advisor was disclosed in 8-K filings, proxy/circular
+        materials, or first-party press. These anchor sub-sector multiples and show which large-cap
+        bankers handle which categories. Mid-market deals are deliberately excluded from the
+        priority ranking unless attribution is verifiable — sparser is more trustworthy than
+        denser-but-fabricated.
+      </p>
+    </div>
+
+    <div class="mt-8 card overflow-hidden reveal" style="transition-delay: 120ms;">
+      <div class="thin-scroll overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-surface2/60">
+            <tr class="border-b border-border">
+              <th class="px-4 py-3 text-left label">Date</th>
+              <th class="px-4 py-3 text-left label">Target → Acquirer</th>
+              <th class="hidden px-4 py-3 text-left label md:table-cell">Sub-sector</th>
+              <th class="px-4 py-3 text-right label">Value</th>
+              <th class="hidden px-4 py-3 text-left label lg:table-cell">Advisor (sell-side)</th>
+              <th class="hidden px-4 py-3 text-left label lg:table-cell">Advisor (buy-side)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((d) => (
+              <tr class="border-b border-border/50 last:border-0">
+                <td class="px-4 py-3 align-top font-mono text-xs text-text/65">{d.month} {d.year}</td>
+                <td class="px-4 py-3 align-top">
+                  <div class="font-medium text-text">{d.target}</div>
+                  <div class="text-xs text-text/55">→ {d.acquirer}</div>
+                  <div class="mt-1 text-[10px] text-text/40 md:hidden">{d.subSector}</div>
+                </td>
+                <td class="hidden px-4 py-3 align-top text-text/75 md:table-cell">{d.subSector}</td>
+                <td class="px-4 py-3 align-top text-right">
+                  <span class="font-mono text-text/90">{d.value || 'undisclosed'}</span>
+                </td>
+                <td class="hidden px-4 py-3 align-top lg:table-cell">
+                  <div class="space-y-0.5">
+                    {(d.advisorsTarget || []).map((a) => (
+                      <div class="text-xs text-text/75">{a}</div>
+                    ))}
+                  </div>
+                </td>
+                <td class="hidden px-4 py-3 align-top lg:table-cell">
+                  <div class="space-y-0.5">
+                    {(d.advisorsAcquirer || []).map((a) => (
+                      <div class="text-xs text-text/55">{a}</div>
+                    ))}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="mt-4 text-xs text-text/50">
+      Sources: 8-K filings, DEFM14A/circular proxies, first-party press releases. Production
+      pipeline: nightly RSS ingest of MSSP Alert, SecurityWeek, PE Hub, Axios Pro Rata + NER
+      extraction of target / acquirer / advisor entities; auto-classification by sub-sector;
+      manual confirmation queue for advisor attribution.
+    </p>
+
+    <div class="mt-12 hairline"></div>
+  </div>
+</section>

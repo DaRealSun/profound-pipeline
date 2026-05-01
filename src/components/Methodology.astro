@@ -1,0 +1,199 @@
+---
+import intel from '../data/intel.json';
+const { model, methodology } = intel;
+const w = methodology.compositeWeights;
+
+const composite = [
+  { key: 'activity',       label: 'Activity',           weight: w.activity,       lens: 'M&A',  body: 'Verified cyber transactions advised by this firm in the last 24 months, weighted by exp(-months/12) recency decay.' },
+  { key: 'specialization', label: 'Specialization',     weight: w.specialization, lens: 'M&A',  body: 'Coverage of Cyber Profound\'s three sub-sectors: Cloud / MSSP / IAM. 1 group = 50; 2 = 80; 3 = 100.' },
+  { key: 'sizeFit',        label: 'Size fit',           weight: w.sizeFit,        lens: 'M&A',  body: 'Overlap of advisor\'s typical deal range with CP\'s $25M–$300M sweet spot, with upmarket-bias penalty.' },
+  { key: 'alignment',      label: 'Thesis alignment',   weight: w.alignment,      lens: 'NLP',  body: 'Cosine similarity of Sentence-BERT embeddings between advisor bio and Cyber Profound published thesis.' },
+  { key: 'zBoost',         label: 'Z-score boost',      weight: w.zBoost,         lens: 'NLP',  body: 'How many σ above generic-business baseline? Maps z=−1→0, z=3→100. Calibrates raw cosine.' },
+];
+
+const stack = [
+  { layer: 'M&A weights', name: '75% data, 25% language', detail: 'Activity + Specialization + Size-Fit dominate. NLP is icing, not core.', cite: 'M&A reality first', link: null },
+  { layer: 'Embedding model', name: 'Sentence-BERT (all-MiniLM-L6-v2)', detail: '384-dim sentence embeddings, mean-pooled, L2-normalized', cite: 'Reimers & Gurevych, EMNLP 2019', link: 'https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2' },
+  { layer: 'Runtime', name: '@xenova/transformers', detail: 'ONNX runtime in Node.js, fully local, no API keys', cite: 'Hugging Face transformers.js', link: 'https://huggingface.co/docs/transformers.js' },
+  { layer: 'Null distribution', name: '10 generic business texts', detail: `cos(Nest, generic) mean = ${methodology.nullDistribution.cosMean} ± ${methodology.nullDistribution.cosStd}`, cite: 'Z-score = (cos − mean) / std', link: null },
+  { layer: 'Bootstrap CI', name: `${methodology.bootstrap.chunks} corpus chunks`, detail: 'Per-advisor: cosine to each 3-sentence window of Nest\'s corpus → ±1σ band', cite: 'Within-corpus heterogeneity', link: null },
+  { layer: 'Bio extraction', name: 'Cheerio + fetch', detail: 'Server-side HTML parsing of public team bio pages, length-normalized to 2,200 chars', cite: 'Public web pages only', link: 'https://cheerio.js.org/' },
+  { layer: 'Auditability', name: 'Bigram + trigram intersection', detail: 'Highlighted shared phrases — score is never a black box', cite: 'TF-IDF surface overlap', link: null },
+];
+
+const buySideFramework = [
+  { n: '01', label: 'Strategic Rationale',  body: 'Why does this advisor sit on Cyber Profound\'s critical path? Sub-sector match, deal-size band, ownership-mix preference.' },
+  { n: '02', label: 'Target Attractiveness', body: 'Recency and density of relevant cyber engagements; depth of founder-led seller relationships.' },
+  { n: '03', label: 'Synergy',               body: 'Buyer-list inclusion compounds across deals — one warm-intro relationship sources 3-5 mandates per year.' },
+  { n: '04', label: 'Integration Risk',      body: 'Bulge-bracket process management vs. boutique founder-fluency; match the seller archetype to the advisor temperament.' },
+  { n: '05', label: 'Valuation Awareness',   body: 'Even comp-only relationships matter — large-cap advisors anchor multiple-compression intelligence.' },
+];
+---
+
+<section id="methodology" class="py-20 md:py-24">
+  <div class="container-x">
+    <div class="max-w-3xl reveal">
+      <div class="label mb-4">02 · Methodology</div>
+      <h2 class="h-display text-3xl leading-tight md:text-5xl">
+        Real frameworks. Real libraries.
+        <br class="hidden md:block" />
+        <span class="text-text/60">Auditable scores, not vibes.</span>
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-text/70">
+        The buyer-list scoring uses an established 5-step buy-side framework adapted from
+        Houlihan Lokey's M&amp;A practice and McKinsey's 7-S synergy taxonomy. The composite is
+        deliberately weighted <strong class="text-text/95">75% data, 25% language model</strong> —
+        every choice below is named, cited, and reproducible.
+      </p>
+    </div>
+
+    <!-- Composite weights -->
+    <div class="mt-10 reveal" style="transition-delay: 80ms;">
+      <h3 class="h-display text-xl text-text">Composite priority — 5 factors, transparent weights</h3>
+      <p class="mt-2 text-sm text-text/60">
+        Each advisor's Buyer-List Priority is a weighted sum of three M&amp;A factors and two NLP
+        factors. The NLP icing tie-breaks within similar M&amp;A profiles, but cannot dominate.
+      </p>
+
+      <div class="mt-5 card overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-surface2/60">
+            <tr class="border-b border-border">
+              <th class="px-4 py-3 text-left label">Factor</th>
+              <th class="px-4 py-3 text-left label">Lens</th>
+              <th class="px-4 py-3 text-right label">Weight</th>
+              <th class="hidden px-4 py-3 text-left label md:table-cell">What it measures</th>
+            </tr>
+          </thead>
+          <tbody>
+            {composite.map((c) => (
+              <tr class="border-b border-border/50 last:border-0">
+                <td class="px-4 py-3 align-top">
+                  <span class="font-display font-medium text-text">{c.label}</span>
+                </td>
+                <td class="px-4 py-3 align-top">
+                  {c.lens === 'M&A' ? (
+                    <span class="pill border-success/40 bg-success/10 text-success">M&amp;A data</span>
+                  ) : (
+                    <span class="pill border-accent/40 bg-accent/10 text-accent">NLP icing</span>
+                  )}
+                </td>
+                <td class="px-4 py-3 align-top text-right">
+                  <span class="font-mono text-text/85">{Math.round(c.weight * 100)}%</span>
+                </td>
+                <td class="hidden px-4 py-3 align-top text-text/70 md:table-cell">{c.body}</td>
+              </tr>
+            ))}
+            <tr class="border-t-2 border-border bg-surface2/40">
+              <td class="px-4 py-3 font-mono text-text/55">M&amp;A subtotal</td>
+              <td class="px-4 py-3"></td>
+              <td class="px-4 py-3 text-right font-mono text-success">{Math.round((w.activity + w.specialization + w.sizeFit) * 100)}%</td>
+              <td class="hidden px-4 py-3 md:table-cell text-xs text-text/55">data layer dominates</td>
+            </tr>
+            <tr class="bg-surface2/40">
+              <td class="px-4 py-3 font-mono text-text/55">NLP subtotal</td>
+              <td class="px-4 py-3"></td>
+              <td class="px-4 py-3 text-right font-mono text-accent">{Math.round((w.alignment + w.zBoost) * 100)}%</td>
+              <td class="hidden px-4 py-3 md:table-cell text-xs text-text/55">personalization layer, not decision layer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5-step framework -->
+    <div class="mt-12 reveal" style="transition-delay: 160ms;">
+      <h3 class="h-display text-xl text-text">5-step buy-side framework</h3>
+      <p class="mt-2 text-sm text-text/60">
+        Adapted from Houlihan Lokey buy-side advisory practice, McKinsey 7-S, and the standard
+        consulting M&amp;A case structure (Strategic Rationale → Target → Synergy → Integration → Valuation).
+      </p>
+      <div class="mt-5 grid gap-4 md:grid-cols-5">
+        {buySideFramework.map((s) => (
+          <div class="card p-4">
+            <div class="flex items-center gap-2">
+              <span class="grid h-7 w-7 place-items-center rounded-md border border-accent/40 bg-accent/10 font-mono text-xs text-accent">
+                {s.n}
+              </span>
+              <span class="h-display text-sm font-semibold text-text">{s.label}</span>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-text/65">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- NLP stack -->
+    <div class="mt-14 reveal" style="transition-delay: 240ms;">
+      <h3 class="h-display text-xl text-text">The full stack — every layer named</h3>
+      <p class="mt-2 text-sm text-text/60">
+        Open-source. Reproducible. Runs locally; no API keys, no data leakage. Your inputs
+        (cyberprofound.com corpus + advisor bio URLs + verified deal tombstones) and the model
+        (<span class="font-mono text-text/80">{model}</span>) are sufficient to regenerate every score.
+      </p>
+
+      <div class="mt-6 card overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-surface2/60">
+            <tr class="border-b border-border">
+              <th class="px-4 py-3 text-left label">Layer</th>
+              <th class="px-4 py-3 text-left label">Implementation</th>
+              <th class="hidden px-4 py-3 text-left label md:table-cell">What it does</th>
+              <th class="px-4 py-3 text-left label">Citation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stack.map((s) => (
+              <tr class="border-b border-border/50 last:border-0">
+                <td class="px-4 py-3 align-top">
+                  <span class="font-display font-medium text-text">{s.layer}</span>
+                </td>
+                <td class="px-4 py-3 align-top">
+                  <span class="font-mono text-xs text-accent">{s.name}</span>
+                  <div class="mt-1 text-xs text-text/60 md:hidden">{s.detail}</div>
+                </td>
+                <td class="hidden px-4 py-3 align-top text-text/70 md:table-cell">{s.detail}</td>
+                <td class="px-4 py-3 align-top">
+                  {s.link ? (
+                    <a href={s.link} target="_blank" rel="noopener noreferrer" class="text-xs text-text/70 transition hover:text-accent">{s.cite} ↗</a>
+                  ) : (
+                    <span class="text-xs text-text/50">{s.cite}</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Honesty disclosure -->
+    <div class="mt-12 card p-6 reveal" style="transition-delay: 320ms;">
+      <h3 class="h-display text-base text-text">What this is — and what it isn't</h3>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div>
+          <div class="label mb-2 text-success">What it is</div>
+          <ul class="space-y-1.5 text-sm text-text/75">
+            <li class="flex gap-2"><span class="text-success">✓</span> M&amp;A-first composite — data dominates, NLP enhances</li>
+            <li class="flex gap-2"><span class="text-success">✓</span> Real cyber sub-sector multiples from public bank market updates</li>
+            <li class="flex gap-2"><span class="text-success">✓</span> Verified deal tombstones from 8-Ks / proxies / first-party press</li>
+            <li class="flex gap-2"><span class="text-success">✓</span> Z-scored alignment with bootstrap confidence intervals</li>
+            <li class="flex gap-2"><span class="text-success">✓</span> Auditable — every score links to its evidence</li>
+          </ul>
+        </div>
+        <div>
+          <div class="label mb-2 text-muted">What it isn't</div>
+          <ul class="space-y-1.5 text-sm text-text/75">
+            <li class="flex gap-2"><span class="text-muted">✗</span> Personality profiling of any individual</li>
+            <li class="flex gap-2"><span class="text-muted">✗</span> A claim about advisors' private deal preferences</li>
+            <li class="flex gap-2"><span class="text-muted">✗</span> A substitute for the relationships the IB actually builds</li>
+            <li class="flex gap-2"><span class="text-muted">✗</span> A dense mid-market tombstone DB (we ship what's verifiable)</li>
+            <li class="flex gap-2"><span class="text-muted">✗</span> A sales-automation or mass-outreach engine</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 hairline"></div>
+  </div>
+</section>

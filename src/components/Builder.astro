@@ -1,0 +1,136 @@
+---
+import { site } from '../data/site';
+
+const skills = [
+  {
+    head: 'Backend & data engineering',
+    body:
+      'Production Java / Spring Boot services and Python ETL — the same stack that powers any nightly screener pipeline at the volume Cyber Profound needs.',
+  },
+  {
+    head: 'Quant + finance crossover',
+    body:
+      'Currently building a CTEF/CTIF attribution dashboard targeting Castellan Group\'s Pillar 1 quant strategies internship. Comfortable in DCF, comp-set construction, and the language of buy-side diligence.',
+  },
+  {
+    head: 'Shipped, not slidewared',
+    body:
+      'Portfolio at minhsonle.sunhomelab.com. JVM tuning cut a GC pause from 180→20ms; virtual-thread refactor lifted throughput 4×; Lighthouse 72→94. I work the way an operator-led shop wants engineers to work — measure, ship, measure again.',
+  },
+];
+
+const why = [
+  {
+    title: 'Sourcing throughput compounds.',
+    body:
+      'A pipeline that adds 50 new pre-qualified targets per week is worth more than any individual relationship by month four. The IB role does the deals; the Quant Dev role makes the IB role 10× faster at finding them.',
+  },
+  {
+    title: 'Permanent capital deserves permanent infrastructure.',
+    body:
+      'You\'re building for decades, not a 2027 exit. The data systems should outlast any individual hire. I\'ve built them to do exactly that.',
+  },
+  {
+    title: 'Cyber, but quant.',
+    body:
+      'Most cyber M&A bankers are domain experts who use Excel. Most quants don\'t know an MSSP from an MDR. The seam is where defensible work lives.',
+  },
+];
+---
+
+<section id="builder" class="py-20 md:py-24">
+  <div class="container-x">
+    <div class="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <!-- Left: Builder profile -->
+      <div class="reveal">
+        <div class="label mb-4">05 · Builder</div>
+        <h2 class="h-display text-3xl leading-tight md:text-5xl">
+          I'm Minh.
+          <br />
+          <span class="text-text/60">I'd like the Quant Dev seat.</span>
+        </h2>
+
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-text/70">
+          Backend Java engineer building toward the seam between software engineering and
+          buy-side finance. This site, the screener, the dossier, the methodology — built solo,
+          one weekend, off public data. Imagine what a permanent embed inside the firm would build.
+        </p>
+
+        <div class="mt-8 grid gap-4">
+          {skills.map((s) => (
+            <div class="card p-5">
+              <h3 class="h-display text-base text-text">{s.head}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-text/70">{s.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href={site.portfolio} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            minhsonle.sunhomelab.com
+          </a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.2a11.7 11.7 0 0 1 6.2 0c2.4-1.5 3.4-1.2 3.4-1.2.7 1.7.2 3 .1 3.3.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .3"></path>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Why this seat -->
+      <div class="reveal" style="transition-delay: 200ms;">
+        <div class="card p-8">
+          <div class="label mb-4">Why a Quant Dev next to the IB</div>
+          <h3 class="h-display text-2xl leading-tight">
+            Three reasons this seat pays for itself.
+          </h3>
+
+          <div class="mt-6 space-y-6">
+            {why.map((w, i) => (
+              <div class="flex gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-accent/40 bg-accent/10 font-mono text-xs text-accent">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h4 class="h-display text-base text-text">{w.title}</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-text/70">{w.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-8 hairline"></div>
+
+          <div class="mt-6">
+            <div class="label mb-2">Proposed scope</div>
+            <ul class="space-y-2 text-sm text-text/80">
+              <li class="flex gap-2">
+                <span class="text-accent">▸</span>
+                Own the screener pipeline end-to-end (ETL, scoring, alerts).
+              </li>
+              <li class="flex gap-2">
+                <span class="text-accent">▸</span>
+                Build the diligence-pack auto-generator (one-pagers, comp sets, sensitivity).
+              </li>
+              <li class="flex gap-2">
+                <span class="text-accent">▸</span>
+                Stand up the post-acquisition KPI rollup as the platform grows past three portcos.
+              </li>
+              <li class="flex gap-2">
+                <span class="text-accent">▸</span>
+                Sit next to the IB. Ship weekly. Measure.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 hairline"></div>
+  </div>
+</section>

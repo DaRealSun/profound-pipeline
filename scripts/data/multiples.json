@@ -1,0 +1,99 @@
+{
+  "_note": "Cyber sub-sector valuation multiple bands as of 2024-2025, derived from publicly reported deal data and published bank market updates (Capstone Cybersecurity Market Update; Houlihan Lokey IT Services / Cybersecurity quarterly updates; Solganick Cybersecurity Sector Reports). Multiples are approximate ranges and compress in down markets / expand in up markets. Use as orientation for a permanent-capital tuck-in budget — not as a fixed valuation rule.",
+  "asOf": "2025-Q4",
+  "sources": [
+    {"name": "Capstone Partners Cybersecurity Market Update", "url": "https://www.capstonepartners.com/insights/report-cybersecurity-market-update/"},
+    {"name": "Houlihan Lokey IT Services Market Update", "url": "https://www2.hl.com/pdf/2025/it-services-april-2025.pdf"},
+    {"name": "Solganick Cybersecurity Sector Reports", "url": "https://solganick.com/industry-sectors/cybersecurity-mergers-acquisitions/"}
+  ],
+  "subSectors": [
+    {
+      "id": "mssp-mdr",
+      "label": "MSSP / MDR",
+      "description": "24x7 monitoring, MDR, SIEM, IR, SOC-as-a-service. Recurring contract revenue, sticky enterprise accounts.",
+      "primaryMetric": "EV / EBITDA",
+      "lowMult": 8,
+      "midMult": 11,
+      "highMult": 14,
+      "secondaryMetric": "EV / Revenue",
+      "lowRev": 1.5,
+      "midRev": 2.5,
+      "highRev": 4.0,
+      "ruleOfThumb": "Mid-market MSSP/MDR with profitable recurring revenue and < 5% gross churn typically clears 10-12x adj. EBITDA. Premium for high-growth, low-churn MDR specialists."
+    },
+    {
+      "id": "iam",
+      "label": "Identity & Access (PAM/IGA/MFA)",
+      "description": "PAM, IGA, MFA, SSO. SaaS economics, high gross margin, mission-critical category.",
+      "primaryMetric": "EV / Revenue",
+      "lowRev": 4.0,
+      "midRev": 7.0,
+      "highRev": 12.0,
+      "secondaryMetric": "EV / ARR",
+      "lowArr": 4.0,
+      "midArr": 7.0,
+      "highArr": 12.0,
+      "ruleOfThumb": "IAM SaaS clears 6-9x ARR at scale; premium category for category-leading IGA and PAM with strong NRR. Take-privates (Ping, ForgeRock) anchor public comp."
+    },
+    {
+      "id": "cloud-sec",
+      "label": "Cloud Security (CASB/CSPM/CNAPP)",
+      "description": "Cloud-native runtime + posture security, zero trust gateways, container/K8s security.",
+      "primaryMetric": "EV / Revenue",
+      "lowRev": 5.0,
+      "midRev": 9.0,
+      "highRev": 18.0,
+      "secondaryMetric": "EV / ARR",
+      "lowArr": 5.0,
+      "midArr": 9.0,
+      "highArr": 18.0,
+      "ruleOfThumb": "CNAPP and zero-trust leaders trade at premium multiples (Wiz/Google at ~18x ARR is an outlier). Mid-market cloud security firms typically clear 5-9x ARR."
+    },
+    {
+      "id": "threat-intel",
+      "label": "Threat Intel / IR",
+      "description": "Threat intelligence, incident response retainer, offensive services, red team.",
+      "primaryMetric": "EV / EBITDA",
+      "lowMult": 9,
+      "midMult": 13,
+      "highMult": 17,
+      "secondaryMetric": "EV / Revenue",
+      "lowRev": 2.0,
+      "midRev": 3.5,
+      "highRev": 6.0,
+      "ruleOfThumb": "IR/Threat-intel premium reflects scarcity and government adjacency (Mandiant/Google at ~18x revenue was an outlier). Mid-market typically clears 12-14x EBITDA."
+    },
+    {
+      "id": "email-sec",
+      "label": "Email & Phishing Security",
+      "description": "Email gateway, anti-phishing, BEC defense, security awareness training.",
+      "primaryMetric": "EV / Revenue",
+      "lowRev": 4.0,
+      "midRev": 6.0,
+      "highRev": 9.0,
+      "ruleOfThumb": "Take-privates Proofpoint and Mimecast clear 7-9x revenue. Mid-market email security multiples compress on growth deceleration."
+    },
+    {
+      "id": "fed-cyber",
+      "label": "Federal / Defense Cyber",
+      "description": "FedRAMP, DoD, IC, cyber engineering, classified contract work.",
+      "primaryMetric": "EV / EBITDA",
+      "lowMult": 10,
+      "midMult": 13,
+      "highMult": 16,
+      "secondaryMetric": "EV / Revenue",
+      "lowRev": 1.5,
+      "midRev": 2.2,
+      "highRev": 3.5,
+      "ruleOfThumb": "Federal cyber commands premium for backlog quality, cleared workforce, and contract longevity. Multiples compress on small-business set-aside roll-off risk."
+    }
+  ],
+  "buyerSweetSpot": {
+    "_note": "Cyber Profound's stated permanent-capital sweet spot, mapped to typical mid-market deal ranges.",
+    "revenueMin": 25,
+    "revenueMax": 300,
+    "revenueUnit": "$M",
+    "preferredMultBand": "8x – 12x adj. EBITDA / 2x – 5x revenue, sub-sector-dependent",
+    "ownershipPreference": "founder-led; bootstrapped or recently growth-funded over PE-locked"
+  }
+}

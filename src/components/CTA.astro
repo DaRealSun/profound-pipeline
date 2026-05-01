@@ -1,0 +1,77 @@
+---
+import { site } from '../data/site';
+
+const subject = encodeURIComponent('Quant Dev — Profound Pipeline');
+const body = encodeURIComponent(
+  `Hi Nest,\n\nFollowing up from your LinkedIn message — I built a working prototype of a deal-sourcing engine for Cyber Profound's IB mandate. Live at ${site.url}.\n\nWould love 20 minutes to walk you through it and discuss a Quant Dev seat alongside the Investment Banker role.\n\nMinh`,
+);
+---
+
+<section id="cta" class="py-20 md:py-28">
+  <div class="container-x">
+    <div class="card relative overflow-hidden p-10 md:p-14 reveal">
+      <div class="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full bg-accent/15 blur-[100px]"></div>
+      <div class="pointer-events-none absolute -bottom-10 -left-10 h-72 w-72 rounded-full bg-accent2/10 blur-[100px]"></div>
+
+      <div class="relative grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <div class="label mb-4">06 · Next step</div>
+          <h2 class="h-display text-3xl leading-tight md:text-5xl">
+            20 minutes,
+            <br />
+            <span class="gradient-text">and the pipeline runs in your name.</span>
+          </h2>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-text/70">
+            I'd like to walk through the screener with you, get your tuning input on the
+            sub-sector weights, and propose a 30-day pilot — at the end of which you have a
+            production pipeline screening 5,000+ U.S. cyber firms against the Cyber Profound
+            thesis, with weekly tuck-in alerts to your inbox.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${site.email}?subject=${subject}&body=${body}`}
+              class="btn-primary"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              Reply to set up the call
+            </a>
+            <a href="#screener" class="btn-ghost">Replay the screener</a>
+          </div>
+        </div>
+
+        <div class="card bg-bg/40 p-6">
+          <div class="label mb-3">Direct line</div>
+          <div class="space-y-3 text-sm">
+            <div>
+              <div class="label">Email</div>
+              <a href={`mailto:${site.email}`} class="font-mono text-text transition hover:text-accent">
+                {site.email}
+              </a>
+            </div>
+            <div>
+              <div class="label">Portfolio</div>
+              <a href={site.portfolio} target="_blank" rel="noopener noreferrer" class="font-mono text-text transition hover:text-accent">
+                minhsonle.sunhomelab.com
+              </a>
+            </div>
+            <div>
+              <div class="label">This site</div>
+              <span class="font-mono text-text/80">pipeline.sunhomelab.com</span>
+            </div>
+          </div>
+
+          <div class="mt-6 hairline"></div>
+
+          <div class="mt-4 text-xs leading-relaxed text-text/55">
+            Built solo, off public data, in response to your LinkedIn outreach.
+            Production version designed for a 30-day pilot.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

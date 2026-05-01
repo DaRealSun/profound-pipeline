@@ -1,0 +1,37 @@
+---
+const nav = [
+  { href: '#thesis', label: 'Thesis' },
+  { href: '#methodology', label: 'Methodology' },
+  { href: '#multiples', label: 'Multiples' },
+  { href: '#buyer-list', label: 'Buyer List' },
+  { href: '#comps', label: 'Comps' },
+  { href: '#builder', label: 'Builder' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border/60 bg-bg/70 backdrop-blur-xl">
+  <div class="container-x flex h-14 items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5 group">
+      <span class="grid h-7 w-7 place-items-center rounded-md border border-accent/40 bg-accent/10 transition group-hover:border-accent/70">
+        <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h4l3-9 4 18 3-9h4"></path>
+        </svg>
+      </span>
+      <span class="font-display text-sm font-semibold tracking-tight text-text">
+        Profound <span class="text-muted">Pipeline</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex">
+      {nav.map((n) => (
+        <a href={n.href} class="text-sm text-text/70 transition hover:text-text">
+          {n.label}
+        </a>
+      ))}
+    </nav>
+
+    <a href="#cta" class="hidden md:inline-flex btn-primary !py-1.5 !px-3.5 !text-xs">
+      Open the proposal
+    </a>
+  </div>
+</header>

@@ -1,0 +1,322 @@
+---
+import intel from '../data/intel.json';
+
+const { generatedAt, model, methodology, advisors, multiples, tombstones } = intel;
+const generatedDate = new Date(generatedAt).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+
+const tierColor = {
+  'Cyber-specialist': 'border-success/40 bg-success/10 text-success',
+  'Middle-market': 'border-accent/40 bg-accent/10 text-accent',
+  'Lower-middle-market': 'border-accent2/40 bg-accent2/10 text-accent2',
+  'Tier 1': 'border-gold/40 bg-gold/10 text-gold',
+};
+
+function priorityTone(score) {
+  if (score >= 70) return 'text-success';
+  if (score >= 60) return 'text-accent';
+  if (score >= 45) return 'text-text/85';
+  return 'text-muted';
+}
+
+function ladderColor(score) {
+  if (score >= 80) return 'bg-success';
+  if (score >= 60) return 'bg-accent';
+  if (score >= 40) return 'bg-accent2';
+  if (score >= 20) return 'bg-gold';
+  return 'bg-muted/40';
+}
+
+// Map advisor cyberFocus tags to relevant multiple sub-sectors
+function relevantMultiples(focus) {
+  const f = focus.map((x) => x.toLowerCase());
+  const out = [];
+  for (const m of multiples.subSectors) {
+    const id = m.id;
+    if (id === 'mssp-mdr' && f.some((x) => /mssp|mdr|managed|soc/.test(x))) out.push(m);
+    else if (id === 'iam' && f.some((x) => /identity|iam|pam|iga|mfa|sso/.test(x))) out.push(m);
+    else if (id === 'cloud-sec' && f.some((x) => /cloud|casb|cspm|cnapp|zero trust/.test(x))) out.push(m);
+    else if (id === 'threat-intel' && f.some((x) => /threat|intel|ir|incident response/.test(x))) out.push(m);
+    else if (id === 'fed-cyber' && f.some((x) => /federal|defense|fedramp|cyber engineering/.test(x))) out.push(m);
+    else if (id === 'email-sec' && f.some((x) => /email|phishing/.test(x))) out.push(m);
+  }
+  return out.slice(0, 3);
+}
+---
+
+<section id="buyer-list" class="py-20 md:py-24">
+  <div class="container-x">
+    <div class="max-w-3xl reveal">
+      <div class="label mb-4">04 · Buyer List Priority</div>
+      <h2 class="h-display text-3xl leading-tight md:text-5xl">
+        Mid-market cyber advisors,
+        <br class="hidden md:block" />
+        ranked by <span class="gradient-text">M&amp;A signal</span> first.
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-text/70">
+        The composite Buyer-List Priority is <strong class="text-text/95">75% M&amp;A reality</strong>
+        (recent deal activity, sub-sector specialization, deal-size fit) and
+        <strong class="text-text/95">25% NLP icing</strong> (thesis alignment, Z-scored against generic
+        business text). The data decides the ranking — the language model just helps personalize the email.
+      </p>
+    </div>
+
+    <!-- Methodology strip -->
+    <div class="mt-8 card p-5 reveal" style="transition-delay: 100ms;">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="pill border-success/40 bg-success/10 text-success">
+            <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+            M&amp;A-first composite
+          </span>
+          <span class="pill border-border bg-surface2/70 text-text/70">
+            Weights: 30 act / 25 spec / 20 size / 15 align / 10 z-boost
+          </span>
+          <span class="pill border-border bg-surface2/70 text-text/70 font-mono">{model}</span>
+          <span class="pill border-border bg-surface2/70 text-text/70">Last run: {generatedDate}</span>
+        </div>
+        <a href="#methodology" class="text-xs text-text/60 transition hover:text-accent">
+          Read the methodology ↑
+        </a>
+      </div>
+
+      <!-- Honest disclosure on activity gap -->
+      <div class="mt-4 flex items-start gap-2 rounded-lg border border-gold/30 bg-gold/5 p-3 text-xs text-text/75">
+        <svg class="h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 9v4M12 17h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path>
+        </svg>
+        <div>
+          <span class="font-medium text-text/90">Honesty note:</span> mid-market cyber M&amp;A deals are
+          frequently announced without advisor attribution. The 8 verified tombstones in our seed
+          dataset are large-cap (Goldman / Morgan Stanley / Qatalyst). Activity scores for the
+          mid-market advisor universe are therefore <span class="font-mono">0</span> until we wire
+          up live deal-page parsing — the priority ranking is currently driven by specialization,
+          size-fit, and alignment.
+        </div>
+      </div>
+    </div>
+
+    <!-- Advisor cards -->
+    <div class="mt-8 grid gap-4 reveal" style="transition-delay: 180ms;">
+      {advisors.map((a, i) => (
+        <details class="card group overflow-hidden">
+          <summary class="flex cursor-pointer list-none items-center gap-4 p-5 transition hover:bg-surface2/40 md:gap-5 md:p-6">
+            <div class="font-mono text-xs text-muted w-8 shrink-0">
+              {String(i + 1).padStart(2, '0')}
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="h-display text-lg font-semibold text-text">{a.firm}</h3>
+                <span class={`pill ${tierColor[a.tier] || tierColor['Middle-market']}`}>{a.tier}</span>
+                {a.bioSource === 'live' && (
+                  <span class="pill border-success/30 bg-success/5 text-success/80">Live bio</span>
+                )}
+                {a.bioSource === 'fallback' && (
+                  <span class="pill border-border bg-surface2/70 text-text/50">Curated bio</span>
+                )}
+              </div>
+              <div class="mt-1 text-sm text-text/60">
+                {a.team} &nbsp;·&nbsp; {a.dealRange}
+              </div>
+              <div class="mt-2 hidden flex-wrap gap-1.5 sm:flex">
+                {a.cyberFocus.slice(0, 4).map((f) => (
+                  <span class="rounded border border-border bg-surface2/50 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-text/60">{f}</span>
+                ))}
+              </div>
+            </div>
+
+            <!-- 4-factor mini-bars -->
+            <div class="hidden lg:flex flex-col gap-1 w-32 shrink-0">
+              <div class="flex items-center gap-2 text-[10px] text-text/55">
+                <span class="w-12 font-mono">act</span>
+                <div class="h-1 w-full overflow-hidden rounded-full bg-bg">
+                  <div class={`h-full ${ladderColor(a.activity.score)}`} style={`width:${a.activity.score}%`}></div>
+                </div>
+                <span class="w-7 text-right font-mono">{a.activity.score}</span>
+              </div>
+              <div class="flex items-center gap-2 text-[10px] text-text/55">
+                <span class="w-12 font-mono">spec</span>
+                <div class="h-1 w-full overflow-hidden rounded-full bg-bg">
+                  <div class={`h-full ${ladderColor(a.specialization.score)}`} style={`width:${a.specialization.score}%`}></div>
+                </div>
+                <span class="w-7 text-right font-mono">{a.specialization.score}</span>
+              </div>
+              <div class="flex items-center gap-2 text-[10px] text-text/55">
+                <span class="w-12 font-mono">size</span>
+                <div class="h-1 w-full overflow-hidden rounded-full bg-bg">
+                  <div class={`h-full ${ladderColor(a.sizeFit.score)}`} style={`width:${a.sizeFit.score}%`}></div>
+                </div>
+                <span class="w-7 text-right font-mono">{a.sizeFit.score}</span>
+              </div>
+              <div class="flex items-center gap-2 text-[10px] text-text/55">
+                <span class="w-12 font-mono">align</span>
+                <div class="h-1 w-full overflow-hidden rounded-full bg-bg">
+                  <div class={`h-full ${ladderColor(a.alignment.score)}`} style={`width:${a.alignment.score}%`}></div>
+                </div>
+                <span class="w-7 text-right font-mono">{a.alignment.score}</span>
+              </div>
+            </div>
+
+            <div class="text-right shrink-0">
+              <div class="label">Priority</div>
+              <div class={`font-display text-3xl font-semibold ${priorityTone(a.priority)}`}>
+                {a.priority}
+              </div>
+            </div>
+
+            <svg class="h-5 w-5 shrink-0 text-text/40 transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+
+          <div class="border-t border-border/60 bg-surface2/30 p-5 md:p-6">
+            <!-- Top row: 4 score breakouts -->
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+              <div class="rounded-lg border border-border bg-bg/40 p-3">
+                <div class="label">Activity</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class={`font-display text-2xl font-semibold ${ladderColor(a.activity.score).replace('bg-','text-')}`}>{a.activity.score}</span>
+                  <span class="text-xs text-text/60">/ 100</span>
+                </div>
+                <div class="mt-1 text-xs text-text/55">
+                  {a.activity.count} verified deal{a.activity.count === 1 ? '' : 's'} · weighted = {a.activity.raw}
+                </div>
+              </div>
+              <div class="rounded-lg border border-border bg-bg/40 p-3">
+                <div class="label">Specialization</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="font-display text-2xl font-semibold text-text">{a.specialization.score}</span>
+                  <span class="text-xs text-text/60">/ 100</span>
+                </div>
+                <div class="mt-1 text-xs text-text/55">
+                  Covers {a.specialization.groups} of CP's 3 sub-sectors
+                </div>
+              </div>
+              <div class="rounded-lg border border-border bg-bg/40 p-3">
+                <div class="label">Size fit</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="font-display text-2xl font-semibold text-text">{a.sizeFit.score}</span>
+                  <span class="text-xs text-text/60">/ 100</span>
+                </div>
+                <div class="mt-1 text-xs text-text/55">
+                  ${a.sizeFit.range[0]}M – ${a.sizeFit.range[1] || '∞'}M vs. CP $25–$300M
+                </div>
+              </div>
+              <div class="rounded-lg border border-border bg-bg/40 p-3">
+                <div class="label">Alignment (NLP)</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="font-display text-2xl font-semibold text-accent">{a.alignment.score}</span>
+                  <span class="text-xs text-text/60">±{Math.round((a.alignment.ci.high - a.alignment.ci.low) / 2)}</span>
+                </div>
+                <div class="mt-1 text-xs text-text/55">
+                  z = {a.alignment.zScore} σ vs. baseline · cos = {a.cosineSimilarity.toFixed(3)}
+                </div>
+              </div>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+              <div>
+                {/* Recent deals */}
+                {a.activity.deals && a.activity.deals.length > 0 ? (
+                  <>
+                    <div class="label mb-2">Recent verified cyber transactions</div>
+                    <ul class="space-y-2 text-sm">
+                      {a.activity.deals.slice(0, 4).map((d) => (
+                        <li class="flex items-baseline gap-2">
+                          <span class="text-accent">▸</span>
+                          <span class="text-text/85">
+                            <span class="font-medium">{d.target}</span>
+                            <span class="text-text/50"> → </span>
+                            <span class="font-medium">{d.acquirer}</span>
+                            {d.value && <span class="text-text/50"> ({d.value})</span>}
+                            {d.year && <span class="text-text/50"> · {d.month} {d.year}</span>}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <div class="rounded-md border border-border bg-bg/30 p-3 text-xs text-text/60">
+                    No verified mid-market cyber tombstones in our seed dataset for this firm. See the
+                    firm's published deal record:
+                    {' '}<a href={a.teamPageUrl || a.bioUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">team / deals page ↗</a>
+                  </div>
+                )}
+
+                {/* Relevant multiples */}
+                <div class="label mb-2 mt-5">Relevant sub-sector valuation bands</div>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  {relevantMultiples(a.cyberFocus).map((m) => (
+                    <div class="rounded-md border border-border bg-bg/30 p-3">
+                      <div class="font-mono text-[10px] uppercase tracking-wider text-text/55">{m.label}</div>
+                      <div class="mt-1 text-xs text-text/85">
+                        {m.primaryMetric}:
+                        {' '}<span class="font-mono text-accent">{m.lowMult || m.lowRev}x – {m.highMult || m.highRev}x</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Shared phrases (NLP audit) */}
+                <div class="label mb-2 mt-5">NLP audit — phrases shared with Cyber Profound</div>
+                <div class="flex flex-wrap gap-1.5">
+                  {a.sharedPhrases.length > 0 ? (
+                    a.sharedPhrases.map((p) => (
+                      <span class="rounded-md border border-accent/30 bg-accent/5 px-2 py-1 font-mono text-xs text-accent">{p}</span>
+                    ))
+                  ) : (
+                    <span class="text-xs text-muted">No surface-level overlaps; alignment is purely semantic.</span>
+                  )}
+                </div>
+
+                {/* Bio */}
+                <div class="label mb-2 mt-5">Public bio — what we embedded</div>
+                <p class="text-sm leading-relaxed text-text/75">{a.bioPreview}</p>
+                <div class="mt-2 flex flex-wrap gap-3 text-xs">
+                  <a href={a.bioUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-accent hover:underline">
+                    Practice page ↗
+                  </a>
+                  {a.teamPageUrl && (
+                    <a href={a.teamPageUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-accent hover:underline">
+                      Team page ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div class="card bg-bg/60 p-5">
+                <div class="label mb-2 flex items-center justify-between">
+                  <span>Suggested first-touch outreach</span>
+                  {a.dealReference && (
+                    <span class="pill border-success/30 bg-success/5 text-success/80">Deal-aware</span>
+                  )}
+                </div>
+                <pre class="thin-scroll max-h-80 overflow-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-text/85">{a.outreachDraft}</pre>
+                <div class="mt-3 hairline"></div>
+                <p class="mt-3 text-[11px] leading-relaxed text-text/50">
+                  Public-data-only template. Edit before sending. The body references only the
+                  advisor's publicly disclosed deal record (when available) and Cyber Profound's
+                  published thesis — nothing pretends to know private information.
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <p class="mt-6 text-xs text-text/50">
+      Pipeline: <code class="rounded bg-surface2/70 px-1.5 py-0.5 font-mono text-[10px]">npm run analyze</code> —
+      M&amp;A scoring (activity, specialization, size-fit) + Sentence-BERT alignment + Z-score against
+      10-text generic-business baseline + bootstrap CIs over Nest corpus chunks. Composite weighted
+      75% M&amp;A / 25% NLP. Production cron: nightly Cloudflare Worker, alerting on new tuck-in-grade
+      entries and ownership-change events on tracked advisors.
+    </p>
+
+    <div class="mt-12 hairline"></div>
+  </div>
+</section>

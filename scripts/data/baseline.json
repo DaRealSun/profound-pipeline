@@ -1,0 +1,45 @@
+{
+  "_note": "Baseline corpus for null-distribution / Z-score computation. Each entry is a generic professional-services or business mission statement, drawn from publicly available company about-pages, deliberately spanning sectors (consulting, accounting, manufacturing, healthcare services, retail, software, real estate, logistics, education, professional services). Goal: characterize what 'cosine similarity to Nest's corpus' looks like for *non-cyber-M&A-advisor* business text, so a real advisor's score can be reported as a Z-score against this null. Curated by hand for brevity and topical breadth.",
+  "items": [
+    {
+      "label": "Generic management consulting",
+      "text": "We are a global management consulting firm partnering with senior leaders on their most important strategic initiatives. We deliver insight, build capability, and drive sustainable results across industries — from transformation programs to operating-model design and organizational effectiveness. Our partners bring decades of operational experience and rigorous analytical frameworks to every engagement."
+    },
+    {
+      "label": "Generic accounting / audit",
+      "text": "We provide audit, tax, and advisory services to public and private companies across industries. Our integrated teams combine deep technical expertise with a relationship-driven service model. We help our clients navigate regulatory complexity, manage risk, and achieve operational excellence through disciplined process and rigorous quality control."
+    },
+    {
+      "label": "Generic industrial manufacturing",
+      "text": "We are a diversified industrial manufacturer producing precision components, systems, and aftermarket services for aerospace, defense, energy, and transportation customers worldwide. Our heritage of operational excellence, vertically integrated supply chain, and continuous improvement culture has driven decades of profitable growth and sustained customer relationships."
+    },
+    {
+      "label": "Generic healthcare services",
+      "text": "We are a leading healthcare services organization providing primary care, specialty services, and integrated care management to communities across the United States. Our patient-centered model emphasizes coordinated care, evidence-based clinical pathways, and population health management. We are committed to expanding access, improving outcomes, and reducing the total cost of care."
+    },
+    {
+      "label": "Generic specialty retail",
+      "text": "We are a specialty retailer of premium consumer products with a vertically integrated supply chain, omnichannel presence, and a passionate, loyal customer base. Our brand stands for craftsmanship, quality, and authentic storytelling. We invest in product innovation, digital experience, and store experience to deepen customer relationships and drive long-term growth."
+    },
+    {
+      "label": "Generic enterprise software",
+      "text": "We build enterprise software that helps organizations modernize core business operations — from finance and procurement to supply chain and human resources. Our cloud-native platform combines configurable workflows, embedded analytics, and AI-assisted decision support. We are trusted by mid-market and enterprise customers across regulated industries to run mission-critical processes."
+    },
+    {
+      "label": "Generic commercial real estate",
+      "text": "We are a fully integrated real estate investment, development, and operating company focused on industrial, logistics, and select office assets across major U.S. markets. Our disciplined investment approach combines on-the-ground market intelligence, hands-on asset management, and long-term capital partnerships to deliver superior risk-adjusted returns through cycles."
+    },
+    {
+      "label": "Generic logistics / supply chain",
+      "text": "We provide third-party logistics, freight forwarding, and supply chain management services to manufacturers, retailers, and e-commerce companies globally. Our asset-light operating model, technology-enabled visibility platform, and dense carrier network deliver reliable, cost-effective service. We invest in sustainability, automation, and digital integration to help customers compete."
+    },
+    {
+      "label": "Generic higher education",
+      "text": "We are a private research university committed to academic excellence, transformative student experiences, and cutting-edge research that addresses the world's most pressing challenges. Our faculty and students collaborate across disciplines, partner with industry, and engage with communities to translate discovery into impact. We invest in financial accessibility and global engagement."
+    },
+    {
+      "label": "Generic professional services / law",
+      "text": "We are a global law firm advising clients on complex transactions, regulatory matters, and disputes across industries and jurisdictions. Our integrated teams combine deep substantive expertise with commercial pragmatism. We invest in our people, our technology, and our client relationships to deliver consistent quality and disciplined judgment on the matters that matter most."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border/60 py-10">
+  <div class="container-x flex flex-col items-start justify-between gap-4 text-sm text-text/55 md:flex-row md:items-center">
+    <div>
+      © {year} {site.name}. Profound Pipeline is an independent prototype. Not affiliated with or
+      endorsed by Cyber Profound Inc.
+    </div>
+    <div class="flex flex-wrap items-center gap-5">
+      <a href={`mailto:${site.email}`} class="transition hover:text-text">{site.email}</a>
+      <a href={site.portfolio} target="_blank" rel="noopener noreferrer" class="transition hover:text-text">Portfolio</a>
+      <a href="#top" class="transition hover:text-text">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,108 @@
+---
+import intel from '../data/intel.json';
+const { multiples } = intel;
+const sub = multiples.subSectors;
+const sweet = multiples.buyerSweetSpot;
+---
+
+<section id="multiples" class="py-20 md:py-24">
+  <div class="container-x">
+    <div class="max-w-3xl reveal">
+      <div class="label mb-4">03 · Multiple bands</div>
+      <h2 class="h-display text-3xl leading-tight md:text-5xl">
+        What cyber sub-sectors
+        <br class="hidden md:block" />
+        are <span class="gradient-text">actually clearing at</span>.
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-text/70">
+        Real EV/EBITDA and EV/Revenue ranges by cyber sub-sector, drawn from public bank market
+        updates (Capstone, Houlihan Lokey, Solganick) and disclosed deal records. These are
+        orientation bands, not fixed valuation rules — they compress in down markets and expand on
+        up cycles. Use them to size what a tuck-in budget looks like before you're on the buyer list.
+      </p>
+    </div>
+
+    <!-- Sweet spot strip -->
+    <div class="mt-8 card p-5 reveal" style="transition-delay: 80ms;">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div>
+          <div class="label">Cyber Profound sweet spot</div>
+          <div class="mt-1 font-display text-xl text-text">
+            ${sweet.revenueMin}M – ${sweet.revenueMax}M revenue
+          </div>
+        </div>
+        <div class="hairline w-px h-12 bg-border" style="height:48px;background:rgba(230,236,245,0.18);width:1px;"></div>
+        <div>
+          <div class="label">Multiple band</div>
+          <div class="mt-1 font-mono text-sm text-text/85">{sweet.preferredMultBand}</div>
+        </div>
+        <div class="hairline w-px h-12 bg-border" style="height:48px;background:rgba(230,236,245,0.18);width:1px;"></div>
+        <div>
+          <div class="label">Ownership preference</div>
+          <div class="mt-1 text-sm text-text/85">{sweet.ownershipPreference}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-sector grid -->
+    <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3 reveal" style="transition-delay: 160ms;">
+      {sub.map((m) => (
+        <div class="card p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="h-display text-base font-semibold text-text">{m.label}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-text/60">{m.description}</p>
+            </div>
+          </div>
+
+          <div class="mt-4 hairline"></div>
+
+          <!-- Primary band (visualized) -->
+          <div class="mt-4">
+            <div class="flex items-baseline justify-between">
+              <span class="label">{m.primaryMetric}</span>
+              <span class="font-mono text-xs text-text/55">low / mid / high</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="font-display text-3xl font-semibold text-accent">
+                {m.midMult ?? m.midRev}x
+              </span>
+              <span class="font-mono text-xs text-text/55">
+                ({m.lowMult ?? m.lowRev}x – {m.highMult ?? m.highRev}x)
+              </span>
+            </div>
+            <div class="mt-3 flex h-2 w-full overflow-hidden rounded-full bg-bg">
+              <div class="h-full bg-gradient-to-r from-accent2/50 via-accent to-gold/70 w-full"></div>
+            </div>
+          </div>
+
+          {/* Secondary metric if present */}
+          {m.secondaryMetric && (
+            <div class="mt-3 text-xs text-text/65">
+              <span class="text-text/45">{m.secondaryMetric}:</span>
+              {' '}<span class="font-mono">{m.lowRev ?? m.lowArr}x – {m.highRev ?? m.highArr}x</span>
+            </div>
+          )}
+
+          <div class="mt-4 rounded-md bg-bg/40 p-3 text-xs leading-relaxed text-text/70">
+            <span class="text-text/45">Rule of thumb:</span> {m.ruleOfThumb}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-5 text-xs text-text/50">
+      As of {multiples.asOf} · sources:
+      {' '}{multiples.sources.map((s, i) => (
+        <>
+          <a href={s.url} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
+            {s.name}
+          </a>
+          {i < multiples.sources.length - 1 ? <>{' · '}</> : null}
+        </>
+      ))}
+    </p>
+
+    <div class="mt-12 hairline"></div>
+  </div>
+</section>

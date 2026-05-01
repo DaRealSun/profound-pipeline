@@ -1,0 +1,86 @@
+---
+import { site } from '../data/site';
+import intel from '../data/intel.json';
+
+const top = intel.advisors[0];
+const totalAdvisors = intel.advisors.length;
+const tier1 = intel.advisors.filter((a) => a.priority >= 60).length;
+const liveBios = intel.advisors.filter((a) => a.bioSource === 'live').length;
+const tombstoneCount = intel.tombstones.length;
+---
+
+<section
+  id="top"
+  class="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28"
+>
+  <div class="container-x relative">
+    <div class="mb-6 flex items-center gap-3 reveal">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"></span>
+        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent"></span>
+      </span>
+      <span class="label">
+        For: {site.target.founder} &nbsp;·&nbsp; {site.target.company}
+      </span>
+    </div>
+
+    <h1 class="h-display text-4xl leading-[1.05] sm:text-5xl md:text-6xl lg:text-[68px] reveal">
+      Mid-market cyber buy-side intel —
+      <br class="hidden md:block" />
+      <span class="gradient-text">M&amp;A signal first, NLP second.</span>
+    </h1>
+
+    <p
+      class="mt-6 max-w-2xl text-lg leading-relaxed text-text/70 reveal"
+      style="transition-delay: 120ms;"
+    >
+      You posted an Investment Banker mandate to <em class="not-italic text-text/90">source, evaluate, and execute</em>
+      cybersecurity acquisitions. The highest-leverage sourcing channel isn't a target list — it's the
+      <em class="not-italic text-text/90">advisor list</em>. I built it three layers deep: real M&amp;A
+      data (deals, sub-sector mix, deal-size fit), real cyber multiple bands by sub-sector, and a
+      Sentence-BERT alignment layer Z-scored against generic business text. Composite weighted
+      <strong class="text-text/95">75% data, 25% language model</strong>.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3 reveal" style="transition-delay: 220ms;">
+      <a href="#buyer-list" class="btn-primary">
+        Run the buyer-list
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+      <a href="#multiples" class="btn-ghost">See multiple bands</a>
+      <a href="#comps" class="btn-ghost">Comp benchmarks</a>
+      <a href="#methodology" class="btn-ghost">Methodology</a>
+    </div>
+
+    <!-- Stats -->
+    <div
+      class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4 reveal"
+      style="transition-delay: 320ms;"
+    >
+      <div class="card p-5">
+        <div class="font-display text-2xl font-semibold text-text">{totalAdvisors}</div>
+        <div class="mt-1 label">Mid-market cyber advisors</div>
+        <div class="mt-1 text-xs text-text/50">Bulge-bracket deliberately excluded</div>
+      </div>
+      <div class="card p-5">
+        <div class="font-display text-2xl font-semibold text-success">{tier1}</div>
+        <div class="mt-1 label">Priority ≥ 60</div>
+        <div class="mt-1 text-xs text-text/50">Composite buyer-list grade</div>
+      </div>
+      <div class="card p-5">
+        <div class="font-display text-2xl font-semibold text-accent">{tombstoneCount}</div>
+        <div class="mt-1 label">Verified comp tombstones</div>
+        <div class="mt-1 text-xs text-text/50">8-K/proxy-disclosed advisors</div>
+      </div>
+      <div class="card p-5">
+        <div class="font-display text-2xl font-semibold text-accent2">{top.priority}</div>
+        <div class="mt-1 label">Top priority · {top.firm.split(' ')[0]}</div>
+        <div class="mt-1 text-xs text-text/50">align z = {top.alignment.zScore} σ</div>
+      </div>
+    </div>
+
+    <div class="mt-12 hairline"></div>
+  </div>
+</section>

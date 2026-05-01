@@ -1,0 +1,1003 @@
+{
+  "generatedAt": "2026-05-01T01:55:53.161Z",
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "methodology": {
+    "framework": "5-step buy-side (Strategic Rationale → Target Attractiveness → Synergy → Integration Risk → Valuation), adapted from Houlihan Lokey / McKinsey 7-S.",
+    "compositeWeights": {
+      "activity": 0.3,
+      "specialization": 0.25,
+      "sizeFit": 0.2,
+      "alignment": 0.15,
+      "zBoost": 0.1
+    },
+    "embedding": "Sentence-BERT (Reimers & Gurevych 2019), Xenova/all-MiniLM-L6-v2, 384-dim, ONNX local.",
+    "nullDistribution": {
+      "n": 10,
+      "cosMean": 0.3595,
+      "cosStd": 0.0805,
+      "rationale": "10 generic business mission statements span consulting, accounting, manufacturing, healthcare, retail, software, real estate, logistics, education, law. Z-score = (cos − mean) / std lets us report alignment relative to non-cyber-advisor business text."
+    },
+    "bootstrap": {
+      "chunks": 7,
+      "rationale": "Nest corpus chunked into 3-sentence windows. Per-advisor we compute cosine to each window, then ±1σ becomes the alignment CI. Reflects within-corpus topical heterogeneity."
+    }
+  },
+  "multiples": {
+    "_note": "Cyber sub-sector valuation multiple bands as of 2024-2025, derived from publicly reported deal data and published bank market updates (Capstone Cybersecurity Market Update; Houlihan Lokey IT Services / Cybersecurity quarterly updates; Solganick Cybersecurity Sector Reports). Multiples are approximate ranges and compress in down markets / expand in up markets. Use as orientation for a permanent-capital tuck-in budget — not as a fixed valuation rule.",
+    "asOf": "2025-Q4",
+    "sources": [
+      {
+        "name": "Capstone Partners Cybersecurity Market Update",
+        "url": "https://www.capstonepartners.com/insights/report-cybersecurity-market-update/"
+      },
+      {
+        "name": "Houlihan Lokey IT Services Market Update",
+        "url": "https://www2.hl.com/pdf/2025/it-services-april-2025.pdf"
+      },
+      {
+        "name": "Solganick Cybersecurity Sector Reports",
+        "url": "https://solganick.com/industry-sectors/cybersecurity-mergers-acquisitions/"
+      }
+    ],
+    "subSectors": [
+      {
+        "id": "mssp-mdr",
+        "label": "MSSP / MDR",
+        "description": "24x7 monitoring, MDR, SIEM, IR, SOC-as-a-service. Recurring contract revenue, sticky enterprise accounts.",
+        "primaryMetric": "EV / EBITDA",
+        "lowMult": 8,
+        "midMult": 11,
+        "highMult": 14,
+        "secondaryMetric": "EV / Revenue",
+        "lowRev": 1.5,
+        "midRev": 2.5,
+        "highRev": 4,
+        "ruleOfThumb": "Mid-market MSSP/MDR with profitable recurring revenue and < 5% gross churn typically clears 10-12x adj. EBITDA. Premium for high-growth, low-churn MDR specialists."
+      },
+      {
+        "id": "iam",
+        "label": "Identity & Access (PAM/IGA/MFA)",
+        "description": "PAM, IGA, MFA, SSO. SaaS economics, high gross margin, mission-critical category.",
+        "primaryMetric": "EV / Revenue",
+        "lowRev": 4,
+        "midRev": 7,
+        "highRev": 12,
+        "secondaryMetric": "EV / ARR",
+        "lowArr": 4,
+        "midArr": 7,
+        "highArr": 12,
+        "ruleOfThumb": "IAM SaaS clears 6-9x ARR at scale; premium category for category-leading IGA and PAM with strong NRR. Take-privates (Ping, ForgeRock) anchor public comp."
+      },
+      {
+        "id": "cloud-sec",
+        "label": "Cloud Security (CASB/CSPM/CNAPP)",
+        "description": "Cloud-native runtime + posture security, zero trust gateways, container/K8s security.",
+        "primaryMetric": "EV / Revenue",
+        "lowRev": 5,
+        "midRev": 9,
+        "highRev": 18,
+        "secondaryMetric": "EV / ARR",
+        "lowArr": 5,
+        "midArr": 9,
+        "highArr": 18,
+        "ruleOfThumb": "CNAPP and zero-trust leaders trade at premium multiples (Wiz/Google at ~18x ARR is an outlier). Mid-market cloud security firms typically clear 5-9x ARR."
+      },
+      {
+        "id": "threat-intel",
+        "label": "Threat Intel / IR",
+        "description": "Threat intelligence, incident response retainer, offensive services, red team.",
+        "primaryMetric": "EV / EBITDA",
+        "lowMult": 9,
+        "midMult": 13,
+        "highMult": 17,
+        "secondaryMetric": "EV / Revenue",
+        "lowRev": 2,
+        "midRev": 3.5,
+        "highRev": 6,
+        "ruleOfThumb": "IR/Threat-intel premium reflects scarcity and government adjacency (Mandiant/Google at ~18x revenue was an outlier). Mid-market typically clears 12-14x EBITDA."
+      },
+      {
+        "id": "email-sec",
+        "label": "Email & Phishing Security",
+        "description": "Email gateway, anti-phishing, BEC defense, security awareness training.",
+        "primaryMetric": "EV / Revenue",
+        "lowRev": 4,
+        "midRev": 6,
+        "highRev": 9,
+        "ruleOfThumb": "Take-privates Proofpoint and Mimecast clear 7-9x revenue. Mid-market email security multiples compress on growth deceleration."
+      },
+      {
+        "id": "fed-cyber",
+        "label": "Federal / Defense Cyber",
+        "description": "FedRAMP, DoD, IC, cyber engineering, classified contract work.",
+        "primaryMetric": "EV / EBITDA",
+        "lowMult": 10,
+        "midMult": 13,
+        "highMult": 16,
+        "secondaryMetric": "EV / Revenue",
+        "lowRev": 1.5,
+        "midRev": 2.2,
+        "highRev": 3.5,
+        "ruleOfThumb": "Federal cyber commands premium for backlog quality, cleared workforce, and contract longevity. Multiples compress on small-business set-aside roll-off risk."
+      }
+    ],
+    "buyerSweetSpot": {
+      "_note": "Cyber Profound's stated permanent-capital sweet spot, mapped to typical mid-market deal ranges.",
+      "revenueMin": 25,
+      "revenueMax": 300,
+      "revenueUnit": "$M",
+      "preferredMultBand": "8x – 12x adj. EBITDA / 2x – 5x revenue, sub-sector-dependent",
+      "ownershipPreference": "founder-led; bootstrapped or recently growth-funded over PE-locked"
+    }
+  },
+  "tombstones": [
+    {
+      "id": "splunk-cisco-2024",
+      "target": "Splunk",
+      "acquirer": "Cisco",
+      "year": 2024,
+      "month": "Mar",
+      "value": "$28B",
+      "subSector": "SIEM / Observability",
+      "advisorsTarget": [
+        "Qatalyst Partners",
+        "Morgan Stanley",
+        "Tidal Partners"
+      ],
+      "advisorsAcquirer": [
+        "Tidal Partners",
+        "Simpson Thacher"
+      ],
+      "source": "Splunk DEFM14A / Cisco press release",
+      "category": "comp-benchmark"
+    },
+    {
+      "id": "mandiant-google-2022",
+      "target": "Mandiant",
+      "acquirer": "Google",
+      "year": 2022,
+      "month": "Sep",
+      "value": "$5.4B",
+      "subSector": "Threat Intel / IR",
+      "advisorsTarget": [
+        "Goldman Sachs"
+      ],
+      "advisorsAcquirer": [
+        "Lazard"
+      ],
+      "source": "Mandiant 8-K / Google press release",
+      "category": "comp-benchmark"
+    },
+    {
+      "id": "forgerock-thomabravo-2023",
+      "target": "ForgeRock",
+      "acquirer": "Thoma Bravo",
+      "year": 2023,
+      "month": "Aug",
+      "value": "$2.3B",
+      "subSector": "Identity (IGA)",
+      "advisorsTarget": [
+        "Goldman Sachs"
+      ],
+      "advisorsAcquirer": [
+        "Citi"
+      ],
+      "source": "ForgeRock proxy",
+      "category": "comp-benchmark"
+    },
+    {
+      "id": "darktrace-thomabravo-2024",
+      "target": "Darktrace",
+      "acquirer": "Thoma Bravo",
+      "year": 2024,
+      "month": "Oct",
+      "value": "$5.3B",
+      "subSector": "Network Detection",
+      "advisorsTarget": [
+        "Qatalyst Partners",
+        "Jefferies"
+      ],
+      "advisorsAcquirer": [
+        "Goldman Sachs"
+      ],
+      "source": "Darktrace circular",
+      "category": "comp-benchmark"
+    },
+    {
+      "id": "wiz-google-2025",
+      "target": "Wiz",
+      "acquirer": "Google",
+      "year": 2025,
+      "month": "Mar",
+      "value": "$32B",
+      "subSector": "Cloud Security (CNAPP)",
+      "advisorsTarget": [
+        "Goldman Sachs",
+        "JPMorgan"
+      ],
+      "advisorsAcquirer": [
+        "Morgan Stanley"
+      ],
+      "source": "Google announcement / press releases",
+      "category": "comp-benchmark"
+    },
+    {
+      "id": "recorded-future-mastercard-2024",
+      "target": "Recorded Future",
+      "acquirer": "Mastercard",
+      "year": 2024,
+      "month": "Dec",
+      "value": "$2.65B",
+      "subSector": "Threat Intel",
+      "advisorsTarget": [
+        "Goldman Sachs"
+      ],
+      "advisorsAcquirer": [
+        "Citi"
+      ],
+      "source": "Mastercard 8-K",
+      "category": "comp-benchmark"
+    },
+    {
+      "id": "proofpoint-thomabravo-2021",
+      "target": "Proofpoint",
+      "acquirer": "Thoma Bravo",
+      "year": 2021,
+      "month": "Aug",
+      "value": "$12.3B",
+      "subSector": "Email Security",
+      "advisorsTarget": [
+        "Morgan Stanley"
+      ],
+      "advisorsAcquirer": [
+        "Goldman Sachs"
+      ],
+      "source": "Proofpoint proxy",
+      "category": "comp-benchmark"
+    },
+    {
+      "id": "mimecast-permira-2022",
+      "target": "Mimecast",
+      "acquirer": "Permira",
+      "year": 2022,
+      "month": "May",
+      "value": "$5.8B",
+      "subSector": "Email Security",
+      "advisorsTarget": [
+        "Morgan Stanley"
+      ],
+      "advisorsAcquirer": [
+        "Citi"
+      ],
+      "source": "Mimecast circular",
+      "category": "comp-benchmark"
+    }
+  ],
+  "advisors": [
+    {
+      "id": "agc",
+      "firm": "AGC Partners",
+      "team": "Cybersecurity Practice",
+      "bioUrl": "https://agcpartners.com/sectors/cyber-security/",
+      "fallbackBio": "AGC Partners is a tech-focused investment bank with a dedicated cybersecurity practice covering managed security, identity, cloud security, threat intelligence, and security operations. The firm advises growth-stage and middle-market cybersecurity companies on M&A and capital-raising transactions. AGC's middle-market positioning, sub-sector specialization, and active sell-side mandate volume make it one of the most relevant counterparties for permanent-capital platforms seeking founder-led tuck-ins in the $50M-$500M range. The team emphasizes operator continuity, brand preservation, and disciplined process management.",
+      "tier": "Cyber-specialist",
+      "dealRange": "$50M – $500M",
+      "cyberFocus": [
+        "MSSP",
+        "Identity",
+        "Cloud Security",
+        "Threat Intel",
+        "Security Ops"
+      ],
+      "teamPageUrl": "https://agcpartners.com/team/",
+      "outreachAngle": "founder-led-pipeline",
+      "bioSource": "live",
+      "bioPreview": "Contact UsCybersecurityHaving advised on 149 Security transactions totaling $9.7 billion in value since the firm’s founding in 2003, AGC is the most active investment bank of any size in the sector over this period.Cybersecurity Transactions\"AGC was a trusted advisor through eve…",
+      "cosineSimilarity": 0.7343,
+      "alignment": {
+        "score": 100,
+        "zScore": 4.66,
+        "ci": {
+          "low": 64,
+          "high": 100
+        },
+        "chunkMean": 0.5336,
+        "chunkStd": 0.1085
+      },
+      "sharedPhrases": [
+        "cybersecurity",
+        "strategic",
+        "endpoint",
+        "acquisition",
+        "leadership",
+        "expertise",
+        "better",
+        "value"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 3,
+        "score": 100
+      },
+      "sizeFit": {
+        "range": [
+          50,
+          500
+        ],
+        "overlap": 250,
+        "score": 91
+      },
+      "priority": 68,
+      "outreachDraft": "Subject: Permanent-capital home for AGC Partners's next founder-led cyber seller\n\nHi AGC Partners cyber team,\n\nCyber Profound is a permanent-capital cybersecurity platform built specifically for founder-led MSSP/MDR/IAM businesses that don't fit a 3-5 year PE flip. We preserve brand, retain the team, and operate (not financially engineer) the asset long-term. Sweet spot: $25M–$300M revenue, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nIf your pipeline includes founder-led cyber sellers prioritizing operator continuity over peak multiple, we'd value being on your buyer list. Open to a 20-minute call.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "cohen",
+      "firm": "Cohen & Company Capital Markets",
+      "team": "Cybersecurity Investment Banking",
+      "bioUrl": "https://www.cohencm.com/cybersecurity",
+      "fallbackBio": "Cohen & Company Capital Markets provides M&A advisory and capital markets services to growth-stage and middle-market technology and cybersecurity companies. The firm's cybersecurity practice covers managed security, identity, cloud security, and emerging segments. Cohen & Co. emphasizes founder relationships, operator-friendly process management, and strategic positioning for middle-market and growth-stage cybersecurity businesses seeking strategic or financial buyers.",
+      "tier": "Middle-market",
+      "dealRange": "$50M – $500M",
+      "cyberFocus": [
+        "MSSP",
+        "Identity",
+        "Cloud Security",
+        "Growth-stage"
+      ],
+      "teamPageUrl": "https://www.cohencm.com/team",
+      "outreachAngle": "middle-market-tuck-in",
+      "bioSource": "live",
+      "bioPreview": "Cyber Focused Investment BankingOur technologists and investment bankers work alongside organizations to provide comprehensive strategic advisory and execution services throughout their journey, whether it be through private placement, mergers & acquisitions (M&A) or public offer…",
+      "cosineSimilarity": 0.6476,
+      "alignment": {
+        "score": 100,
+        "zScore": 3.58,
+        "ci": {
+          "low": 38,
+          "high": 100
+        },
+        "chunkMean": 0.4672,
+        "chunkStd": 0.164
+      },
+      "sharedPhrases": [
+        "cybersecurity",
+        "strategic",
+        "national",
+        "zero trust",
+        "acquisitions",
+        "protection",
+        "including",
+        "focused"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 3,
+        "score": 100
+      },
+      "sizeFit": {
+        "range": [
+          50,
+          500
+        ],
+        "overlap": 250,
+        "score": 91
+      },
+      "priority": 68,
+      "outreachDraft": "Subject: Cohen & Company Capital Markets's middle-market cyber pipeline + Cyber Profound buyer mandate\n\nHi Cohen & Company Capital Markets team,\n\nWe're an active buyer of middle-market cybersecurity firms ($25M–$300M revenue) across MSSP, MDR, IAM, and cloud security. Permanent capital, operator-led, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nCohen & Company Capital Markets's middle-market positioning aligns precisely with our acquisition criteria — we'd like to be on your buyer list and would value a periodic catch-up on your pipeline.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "solganick",
+      "firm": "Solganick & Co.",
+      "team": "Cybersecurity M&A Practice",
+      "bioUrl": "https://solganick.com/industry-sectors/cybersecurity-mergers-acquisitions/",
+      "fallbackBio": "Solganick & Co. is a data-driven investment banking firm specializing in technology and cybersecurity M&A advisory for middle-market companies. The firm publishes recurring cybersecurity sector reports tracking transaction volume, valuation multiples, and consolidation trends across MSSP, MDR, identity, cloud security, and managed services. Solganick advises founder-led and private-equity-backed cybersecurity companies on sell-side and buy-side mandates, with particular depth in managed security service providers and identity-focused vendors.",
+      "tier": "Cyber-specialist",
+      "dealRange": "$20M – $500M",
+      "cyberFocus": [
+        "MSSP",
+        "MDR",
+        "Identity",
+        "Managed Services"
+      ],
+      "teamPageUrl": "https://solganick.com/team/",
+      "outreachAngle": "founder-led-pipeline",
+      "bioSource": "live",
+      "bioPreview": "Cybersecurity Cybersecurity Mergers and Acquisitions (M&A) AdvisorySolganick provides M&A advisory services to fast-growing and established cybersecurity companies and technology firms. Our team has deep domain experience within investment banking and capital markets (M&A and res…",
+      "cosineSimilarity": 0.794,
+      "alignment": {
+        "score": 100,
+        "zScore": 5.4,
+        "ci": {
+          "low": 65,
+          "high": 100
+        },
+        "chunkMean": 0.5682,
+        "chunkStd": 0.1341
+      },
+      "sharedPhrases": [
+        "cybersecurity",
+        "strategic",
+        "acquisitions",
+        "management",
+        "including",
+        "potential",
+        "financial",
+        "outcomes"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 2,
+        "score": 80
+      },
+      "sizeFit": {
+        "range": [
+          20,
+          500
+        ],
+        "overlap": 275,
+        "score": 100
+      },
+      "priority": 65,
+      "outreachDraft": "Subject: Permanent-capital home for Solganick & Co.'s next founder-led cyber seller\n\nHi Solganick & Co. cyber team,\n\nCyber Profound is a permanent-capital cybersecurity platform built specifically for founder-led MSSP/MDR/IAM businesses that don't fit a 3-5 year PE flip. We preserve brand, retain the team, and operate (not financially engineer) the asset long-term. Sweet spot: $25M–$300M revenue, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nIf your pipeline includes founder-led cyber sellers prioritizing operator continuity over peak multiple, we'd value being on your buyer list. Open to a 20-minute call.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "capstone",
+      "firm": "Capstone Partners",
+      "team": "ADGS / Cybersecurity Practice",
+      "bioUrl": "https://www.capstonepartners.com/insights/report-cybersecurity-market-update/",
+      "fallbackBio": "Capstone Partners' ADGS Investment Banking Team provides M&A, capital formation, and financial advisory services to owners of middle-market businesses in the cybersecurity sector. The team publishes the Capstone Cybersecurity Market Update tracking deal volume, multiples, and consolidation trends. Capstone emphasizes founder-led businesses, recurring-revenue managed security models, and sub-sector specialization across MSSP, MDR, GRC, and identity. The firm's middle-market positioning aligns with permanent-capital and operator-led platform buyers seeking tuck-in acquisitions in the $25M-$300M revenue range.",
+      "tier": "Middle-market",
+      "dealRange": "$25M – $300M",
+      "cyberFocus": [
+        "MSSP",
+        "MDR",
+        "GRC",
+        "Identity"
+      ],
+      "teamPageUrl": "https://www.capstonepartners.com/about/team/",
+      "outreachAngle": "middle-market-tuck-in",
+      "bioSource": "live",
+      "bioPreview": "Reports Sep 30, 2025 Cybersecurity Market Update – September 2025 Mergers & Acquisitions Aerospace, Defense, Government & Security Cybersecurity Artificial Intelligence Solutions Lead Cybersecurity Market Deal Activity Capstone’s latest Cybersecurity Market Update reports that me…",
+      "cosineSimilarity": 0.7026,
+      "alignment": {
+        "score": 100,
+        "zScore": 4.26,
+        "ci": {
+          "low": 58,
+          "high": 100
+        },
+        "chunkMean": 0.5355,
+        "chunkStd": 0.1379
+      },
+      "sharedPhrases": [
+        "cybersecurity",
+        "national",
+        "acquisitions",
+        "including",
+        "protect",
+        "equity",
+        "years",
+        "fill"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 2,
+        "score": 80
+      },
+      "sizeFit": {
+        "range": [
+          25,
+          300
+        ],
+        "overlap": 275,
+        "score": 100
+      },
+      "priority": 65,
+      "outreachDraft": "Subject: Capstone Partners's middle-market cyber pipeline + Cyber Profound buyer mandate\n\nHi Capstone Partners team,\n\nWe're an active buyer of middle-market cybersecurity firms ($25M–$300M revenue) across MSSP, MDR, IAM, and cloud security. Permanent capital, operator-led, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nCapstone Partners's middle-market positioning aligns precisely with our acquisition criteria — we'd like to be on your buyer list and would value a periodic catch-up on your pipeline.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "houlihan",
+      "firm": "Houlihan Lokey",
+      "team": "Cybersecurity Industry Group (mid-market)",
+      "bioUrl": "https://hl.com/industries/technology/cybersecurity/",
+      "fallbackBio": "Houlihan Lokey provides comprehensive M&A advisory, capital-raising, restructuring, and financial advisory services to the global cybersecurity industry. The firm's middle-market technology team focuses on transactions in the $50M-$2B range across managed security, endpoint protection, identity and access management, cloud security, and threat intelligence. Houlihan Lokey is a recognized leader in middle-market technology M&A by deal volume, with deep relationships across cybersecurity founders, private equity sponsors, and strategic acquirers. The team's approach emphasizes disciplined process management, institutional buyer access, and long-term operator relationships.",
+      "tier": "Tier 1",
+      "dealRange": "$50M – $2B",
+      "cyberFocus": [
+        "MSSP",
+        "Cloud Security",
+        "Identity",
+        "Threat Intel",
+        "Endpoint"
+      ],
+      "teamPageUrl": "https://hl.com/about/people/?industries=cybersecurity",
+      "outreachAngle": "buyer-mandate",
+      "bioSource": "fallback",
+      "bioPreview": "Houlihan Lokey provides comprehensive M&A advisory, capital-raising, restructuring, and financial advisory services to the global cybersecurity industry. The firm's middle-market technology team focuses on transactions in the $50M-$2B range across managed security, endpoint prote…",
+      "cosineSimilarity": 0.569,
+      "alignment": {
+        "score": 93,
+        "zScore": 2.6,
+        "ci": {
+          "low": 54,
+          "high": 100
+        },
+        "chunkMean": 0.4951,
+        "chunkStd": 0.1158
+      },
+      "sharedPhrases": [
+        "managed security",
+        "cloud security",
+        "cybersecurity",
+        "strategic",
+        "long-term",
+        "endpoint",
+        "identity",
+        "access management cloud"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 3,
+        "score": 100
+      },
+      "sizeFit": {
+        "range": [
+          50,
+          2000
+        ],
+        "overlap": 250,
+        "score": 64
+      },
+      "priority": 61,
+      "outreachDraft": "Subject: Cyber Profound — buyer mandate for Houlihan Lokey's next mid-market cyber engagement\n\nHi Houlihan Lokey cybersecurity team,\n\nCyber Profound is a permanent-capital U.S. cybersecurity consolidation platform led by operators (Chair: Mary Ann Davidson, former Oracle CSO). We acquire mid-market firms across MSSP/MDR, IAM, and cloud security on a 60–120-day close, preserving brand and team. Our sweet spot ($25M–$300M revenue) sits squarely within Houlihan Lokey's middle-market deal flow — we'd like to be on your buyer list for relevant mandates.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "raymondjames",
+      "firm": "Raymond James",
+      "team": "Technology & Services Investment Banking",
+      "bioUrl": "https://www.raymondjames.com/corporations-and-institutions/investment-banking/industry-expertise/technology-and-services",
+      "fallbackBio": "Raymond James' Technology & Services Investment Banking practice advises on M&A and capital markets transactions across software, security, and IT services, including a dedicated middle-market cybersecurity team. The firm typically advises on transactions in the $50M-$1B range, with founder-led and private-equity-backed sellers. Raymond James emphasizes disciplined process, broad strategic and financial buyer access, and middle-market deal-team continuity, making it a relevant counterparty for permanent-capital platforms seeking founder-led MSSP and managed-services cyber tuck-ins.",
+      "tier": "Middle-market",
+      "dealRange": "$50M – $1B",
+      "cyberFocus": [
+        "MSSP",
+        "Software",
+        "Tech Services",
+        "Identity"
+      ],
+      "teamPageUrl": "https://www.raymondjames.com/corporations-and-institutions/investment-banking/professionals",
+      "outreachAngle": "middle-market-tuck-in",
+      "bioSource": "fallback",
+      "bioPreview": "Raymond James' Technology & Services Investment Banking practice advises on M&A and capital markets transactions across software, security, and IT services, including a dedicated middle-market cybersecurity team. The firm typically advises on transactions in the $50M-$1B range, w…",
+      "cosineSimilarity": 0.5425,
+      "alignment": {
+        "score": 88,
+        "zScore": 2.27,
+        "ci": {
+          "low": 53,
+          "high": 97
+        },
+        "chunkMean": 0.4792,
+        "chunkStd": 0.1057
+      },
+      "sharedPhrases": [
+        "cybersecurity",
+        "founder-led",
+        "strategic",
+        "security including",
+        "disciplined",
+        "continuity",
+        "financial",
+        "capital"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 2,
+        "score": 80
+      },
+      "sizeFit": {
+        "range": [
+          50,
+          1000
+        ],
+        "overlap": 250,
+        "score": 91
+      },
+      "priority": 60,
+      "outreachDraft": "Subject: Raymond James's middle-market cyber pipeline + Cyber Profound buyer mandate\n\nHi Raymond James team,\n\nWe're an active buyer of middle-market cybersecurity firms ($25M–$300M revenue) across MSSP, MDR, IAM, and cloud security. Permanent capital, operator-led, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nRaymond James's middle-market positioning aligns precisely with our acquisition criteria — we'd like to be on your buyer list and would value a periodic catch-up on your pipeline.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "hydepark",
+      "firm": "Hyde Park Capital",
+      "team": "Cybersecurity Practice",
+      "bioUrl": "https://www.hydeparkcapital.com/industries/technology/it-data/cybersecurity/",
+      "fallbackBio": "Hyde Park Capital is a middle-market investment banking firm with a cybersecurity advisory practice focused on managed security service providers, MDR, identity, and IT-data security. The firm advises founder-led and private-equity-backed cybersecurity companies on sell-side and capital-raise transactions. Hyde Park's middle-market positioning aligns with permanent-capital and platform buyers seeking tuck-in acquisitions in the $20M-$200M revenue range. The team emphasizes founder relationships and recurring-revenue cybersecurity service models.",
+      "tier": "Lower-middle-market",
+      "dealRange": "$20M – $200M",
+      "cyberFocus": [
+        "MSSP",
+        "MDR",
+        "Identity",
+        "IT-data security"
+      ],
+      "teamPageUrl": "https://www.hydeparkcapital.com/team/",
+      "outreachAngle": "founder-led-pipeline",
+      "bioSource": "live",
+      "bioPreview": "Home / Industries / Technology / IT and Data Services / Cybersecurity CYBERSECURITY INVESTMENT BANKING SERVICES Premium Valuations for Cybersecurity Firms Hyde Park Capital advises cybersecurity companies on mergers, acquisitions, and growth capital to expand enterprise adoption.…",
+      "cosineSimilarity": 0.7889,
+      "alignment": {
+        "score": 100,
+        "zScore": 5.34,
+        "ci": {
+          "low": 69,
+          "high": 100
+        },
+        "chunkMean": 0.5726,
+        "chunkStd": 0.1203
+      },
+      "sharedPhrases": [
+        "cybersecurity",
+        "strategic",
+        "long-term",
+        "identity",
+        "acquisitions",
+        "diligence",
+        "financial",
+        "stronger"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 2,
+        "score": 80
+      },
+      "sizeFit": {
+        "range": [
+          20,
+          200
+        ],
+        "overlap": 175,
+        "score": 64
+      },
+      "priority": 58,
+      "outreachDraft": "Subject: Permanent-capital home for Hyde Park Capital's next founder-led cyber seller\n\nHi Hyde Park Capital cyber team,\n\nCyber Profound is a permanent-capital cybersecurity platform built specifically for founder-led MSSP/MDR/IAM businesses that don't fit a 3-5 year PE flip. We preserve brand, retain the team, and operate (not financially engineer) the asset long-term. Sweet spot: $25M–$300M revenue, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nIf your pipeline includes founder-led cyber sellers prioritizing operator continuity over peak multiple, we'd value being on your buyer list. Open to a 20-minute call.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "wmblair",
+      "firm": "William Blair",
+      "team": "Technology Investment Banking",
+      "bioUrl": "https://www.williamblair.com/Investment-Banking/Industry-Expertise/Technology",
+      "fallbackBio": "William Blair is a premier middle-market investment bank serving growth companies and their investors across technology, including cybersecurity. The firm's technology team advises on M&A and capital markets transactions for growth-stage and middle-market software and security companies, typically in the $100M-$2B range. William Blair emphasizes long-term relationships, founder transitions, and operator continuity. Its middle-market positioning, disciplined process management, and recurring sell-side cyber engagements make it a relevant counterparty for permanent-capital platforms seeking quality tuck-in opportunities.",
+      "tier": "Middle-market",
+      "dealRange": "$100M – $2B",
+      "cyberFocus": [
+        "MSSP",
+        "Identity",
+        "Cloud Security",
+        "Software"
+      ],
+      "teamPageUrl": "https://www.williamblair.com/Our-People",
+      "outreachAngle": "middle-market-tuck-in",
+      "bioSource": "fallback",
+      "bioPreview": "William Blair is a premier middle-market investment bank serving growth companies and their investors across technology, including cybersecurity. The firm's technology team advises on M&A and capital markets transactions for growth-stage and middle-market software and security co…",
+      "cosineSimilarity": 0.5339,
+      "alignment": {
+        "score": 86,
+        "zScore": 2.17,
+        "ci": {
+          "low": 54,
+          "high": 94
+        },
+        "chunkMean": 0.4731,
+        "chunkStd": 0.0965
+      },
+      "sharedPhrases": [
+        "cybersecurity",
+        "long-term",
+        "disciplined",
+        "continuity",
+        "management",
+        "including",
+        "capital",
+        "quality"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 3,
+        "score": 100
+      },
+      "sizeFit": {
+        "range": [
+          100,
+          2000
+        ],
+        "overlap": 200,
+        "score": 51
+      },
+      "priority": 56,
+      "outreachDraft": "Subject: William Blair's middle-market cyber pipeline + Cyber Profound buyer mandate\n\nHi William Blair team,\n\nWe're an active buyer of middle-market cybersecurity firms ($25M–$300M revenue) across MSSP, MDR, IAM, and cloud security. Permanent capital, operator-led, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nWilliam Blair's middle-market positioning aligns precisely with our acquisition criteria — we'd like to be on your buyer list and would value a periodic catch-up on your pipeline.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "baird",
+      "firm": "Robert W. Baird",
+      "team": "Technology Services M&A",
+      "bioUrl": "https://www.rwbaird.com/investment-banking/industry-expertise/technology-services/",
+      "fallbackBio": "Robert W. Baird & Co. is a middle-market investment bank with a Technology Services and Cybersecurity M&A practice. The firm advises founder-led and private-equity-backed technology services and cybersecurity companies on sell-side, buy-side, and capital-raising transactions, typically in the $50M-$1B range. Baird's middle-market discipline, founder-friendly process management, and recurring-revenue cybersecurity expertise make it a natural counterparty for permanent-capital platforms acquiring managed security and IT services with cyber practice areas.",
+      "tier": "Middle-market",
+      "dealRange": "$50M – $1B",
+      "cyberFocus": [
+        "Tech Services",
+        "MSSP",
+        "Identity",
+        "MDR"
+      ],
+      "teamPageUrl": "https://www.rwbaird.com/our-team/",
+      "outreachAngle": "middle-market-tuck-in",
+      "bioSource": "fallback",
+      "bioPreview": "Robert W. Baird & Co. is a middle-market investment bank with a Technology Services and Cybersecurity M&A practice. The firm advises founder-led and private-equity-backed technology services and cybersecurity companies on sell-side, buy-side, and capital-raising transactions, typ…",
+      "cosineSimilarity": 0.4446,
+      "alignment": {
+        "score": 68,
+        "zScore": 1.06,
+        "ci": {
+          "low": 33,
+          "high": 78
+        },
+        "chunkMean": 0.3855,
+        "chunkStd": 0.1101
+      },
+      "sharedPhrases": [
+        "managed security",
+        "cybersecurity",
+        "founder-led",
+        "management",
+        "expertise"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 2,
+        "score": 80
+      },
+      "sizeFit": {
+        "range": [
+          50,
+          1000
+        ],
+        "overlap": 250,
+        "score": 91
+      },
+      "priority": 54,
+      "outreachDraft": "Subject: Robert W. Baird's middle-market cyber pipeline + Cyber Profound buyer mandate\n\nHi Robert W. Baird team,\n\nWe're an active buyer of middle-market cybersecurity firms ($25M–$300M revenue) across MSSP, MDR, IAM, and cloud security. Permanent capital, operator-led, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nRobert W. Baird's middle-market positioning aligns precisely with our acquisition criteria — we'd like to be on your buyer list and would value a periodic catch-up on your pipeline.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "ftpartners",
+      "firm": "FT Partners",
+      "team": "FinTech & Cybersecurity",
+      "bioUrl": "https://ftpartners.com/services/",
+      "fallbackBio": "FT Partners is a fintech-focused investment bank with a dedicated cybersecurity practice covering identity, fraud prevention, payments security, and infrastructure security. The firm advises founder-led and private-equity-backed cybersecurity companies on M&A and capital-raising, with particular depth at the intersection of cyber and financial services. FT Partners' founder-friendly approach, sub-sector specialization, and recurring transaction volume position it as a relevant counterparty for permanent-capital platforms acquiring identity and fintech-adjacent cybersecurity firms.",
+      "tier": "Cyber-specialist",
+      "dealRange": "$50M – $1B",
+      "cyberFocus": [
+        "Identity",
+        "Fraud Prevention",
+        "Payments Security",
+        "Infrastructure"
+      ],
+      "teamPageUrl": "https://ftpartners.com/team/",
+      "outreachAngle": "founder-led-pipeline",
+      "bioSource": "live",
+      "bioPreview": "FT Partners The Only Investment BankFocused Exclusively on FinTech San Francisco New York Miami London Subscribe toour Newsletter About FT Partners News & Media Advisory Services Why FT Partners? Selected Transactions FinTech Strategic Insights Public Equity Research Careers Cont…",
+      "cosineSimilarity": 0.565,
+      "alignment": {
+        "score": 93,
+        "zScore": 2.55,
+        "ci": {
+          "low": 47,
+          "high": 78
+        },
+        "chunkMean": 0.4198,
+        "chunkStd": 0.074
+      },
+      "sharedPhrases": [
+        "strategic",
+        "acquisitions",
+        "financial",
+        "including",
+        "clients",
+        "capital",
+        "equity",
+        "led"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 1,
+        "score": 50
+      },
+      "sizeFit": {
+        "range": [
+          50,
+          1000
+        ],
+        "overlap": 250,
+        "score": 91
+      },
+      "priority": 54,
+      "outreachDraft": "Subject: Permanent-capital home for FT Partners's next founder-led cyber seller\n\nHi FT Partners cyber team,\n\nCyber Profound is a permanent-capital cybersecurity platform built specifically for founder-led MSSP/MDR/IAM businesses that don't fit a 3-5 year PE flip. We preserve brand, retain the team, and operate (not financially engineer) the asset long-term. Sweet spot: $25M–$300M revenue, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nIf your pipeline includes founder-led cyber sellers prioritizing operator continuity over peak multiple, we'd value being on your buyer list. Open to a 20-minute call.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "focus",
+      "firm": "Focus Investment Banking",
+      "team": "Technology Services M&A",
+      "bioUrl": "https://focusbankers.com/technology/",
+      "fallbackBio": "Focus Investment Banking advises on M&A transactions in the technology services sector, including managed security services, cybersecurity-as-a-service, and IT services with cybersecurity practice areas. The firm specializes in lower-middle-market and middle-market transactions, working with founder-led and family-owned technology services businesses. Focus's emphasis on founder transitions and operator continuity aligns with permanent-capital and platform buyers seeking long-term ownership rather than financial-engineering exits.",
+      "tier": "Lower-middle-market",
+      "dealRange": "$10M – $150M",
+      "cyberFocus": [
+        "Tech Services",
+        "MSSP",
+        "MDR",
+        "IT-services-with-cyber"
+      ],
+      "teamPageUrl": "https://focusbankers.com/team/",
+      "outreachAngle": "founder-led-pipeline",
+      "bioSource": "live",
+      "bioPreview": "TECHNOLOGY SERVICES M&A Advisory for Innovation Technology Services Leaders With deep roots in the technology sector dating back to 1982, our team of investment bankers and former tech company executives has advised hundreds of privately held technology services businesses throug…",
+      "cosineSimilarity": 0.6465,
+      "alignment": {
+        "score": 100,
+        "zScore": 3.57,
+        "ci": {
+          "low": 49,
+          "high": 86
+        },
+        "chunkMean": 0.4439,
+        "chunkStd": 0.0873
+      },
+      "sharedPhrases": [
+        "cybersecurity",
+        "strategic",
+        "national",
+        "operational",
+        "financial",
+        "capital",
+        "managed",
+        "clients"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 1,
+        "score": 50
+      },
+      "sizeFit": {
+        "range": [
+          10,
+          150
+        ],
+        "overlap": 125,
+        "score": 45
+      },
+      "priority": 47,
+      "outreachDraft": "Subject: Permanent-capital home for Focus Investment Banking's next founder-led cyber seller\n\nHi Focus Investment Banking cyber team,\n\nCyber Profound is a permanent-capital cybersecurity platform built specifically for founder-led MSSP/MDR/IAM businesses that don't fit a 3-5 year PE flip. We preserve brand, retain the team, and operate (not financially engineer) the asset long-term. Sweet spot: $25M–$300M revenue, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nIf your pipeline includes founder-led cyber sellers prioritizing operator continuity over peak multiple, we'd value being on your buyer list. Open to a 20-minute call.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    },
+    {
+      "id": "kippsdesanto",
+      "firm": "KippsDeSanto & Co.",
+      "team": "Cybersecurity & Government Services",
+      "bioUrl": "https://www.kippsdesanto.com/services/mergers-acquisitions/",
+      "fallbackBio": "KippsDeSanto & Co. is a leading investment bank focused on merger and acquisition advisory for technology, defense, government services, and cybersecurity companies. The firm advises founder-led and private-equity-backed sellers across managed security, cyber engineering, and defense-cyber sub-sectors. KippsDeSanto specializes in middle-market transactions where founder relationships, mission alignment, and operator continuity matter as much as financial structure. The team's deep federal cyber pipeline and recurring deal flow make it a natural counterparty for permanent-capital platforms acquiring mission-critical cybersecurity businesses.",
+      "tier": "Cyber-specialist",
+      "dealRange": "$30M – $400M",
+      "cyberFocus": [
+        "MSSP",
+        "Federal Cyber",
+        "Cyber Engineering",
+        "Defense Cyber"
+      ],
+      "teamPageUrl": "https://www.kippsdesanto.com/team/",
+      "outreachAngle": "founder-led-pipeline",
+      "bioSource": "live",
+      "bioPreview": "Page Not FoundSorry, the page you're looking for cannot be found.LET'S CONNECT Stay in the know We prioritize your privacy. We do not sell your information and will only send occasional, relevant emails. AboutExperiencePeopleInsightsCareersGiving Back CONTACT US FINRA Broker Chec…",
+      "cosineSimilarity": 0.1924,
+      "alignment": {
+        "score": 15,
+        "zScore": -2.08,
+        "ci": {
+          "low": 3,
+          "high": 19
+        },
+        "chunkMean": 0.171,
+        "chunkStd": 0.0409
+      },
+      "sharedPhrases": [
+        "prioritize",
+        "not"
+      ],
+      "activity": {
+        "raw": 0,
+        "score": 0,
+        "count": 0,
+        "deals": []
+      },
+      "specialization": {
+        "groups": 1,
+        "score": 50
+      },
+      "sizeFit": {
+        "range": [
+          30,
+          400
+        ],
+        "overlap": 270,
+        "score": 98
+      },
+      "priority": 34,
+      "outreachDraft": "Subject: Permanent-capital home for KippsDeSanto & Co.'s next founder-led cyber seller\n\nHi KippsDeSanto & Co. cyber team,\n\nCyber Profound is a permanent-capital cybersecurity platform built specifically for founder-led MSSP/MDR/IAM businesses that don't fit a 3-5 year PE flip. We preserve brand, retain the team, and operate (not financially engineer) the asset long-term. Sweet spot: $25M–$300M revenue, 60–120 day close, no LBO leverage stack. Chair: Mary Ann Davidson (former Oracle CSO).\n\nIf your pipeline includes founder-led cyber sellers prioritizing operator continuity over peak multiple, we'd value being on your buyer list. Open to a 20-minute call.\n\n— Nest Gjinaj, Founder & Managing Director, Cyber Profound",
+      "dealReference": null
+    }
+  ]
+}
